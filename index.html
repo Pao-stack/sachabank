@@ -55,12 +55,14 @@ select.txt,select.ansel{-webkit-appearance:none;appearance:none;background-color
 .sheet{padding-top:22px!important}.sheet h2{margin:4px 56px 14px 0!important;line-height:1.2}
 #pform .lab:first-of-type{margin-top:0}
 .res li.rc .rb{width:100%}.res li:only-child{flex-basis:100%}
-.ebtn{display:block;width:100%;height:52px;margin-top:14px;border:0;border-radius:999px;background:var(--coral);color:#fff;font:400 17px "Montserrat",sans-serif;cursor:pointer}
+.ebtn{display:block;width:100%;height:44px;margin-top:12px;border:0;border-radius:999px;background:var(--coral);color:#fff;font:400 15px "Montserrat",sans-serif;cursor:pointer}
+.emsg{margin:0;font-size:14px;font-weight:400;color:var(--soft);text-align:center}
 </style>
 <script>document.addEventListener('click',e=>{if(e.target.closest('[data-reg]')){const a=document.getElementById('add');if(a)a.click()}});</script>
 <style>.fab{transition:opacity .25s,transform .25s}.fab.hid{opacity:0;pointer-events:none;transform:translate(-50%,24px)!important}</style>
 <script>(()=>{let ly=0;const f=()=>document.getElementById('add');addEventListener('DOMContentLoaded',()=>{const b=f();if(b)b.classList.add('hid')});
-addEventListener('scroll',()=>{const b=f(),y=scrollY;if(!b)return;if(y<80)b.classList.add('hid');else if(y>ly+4)b.classList.remove('hid');else if(y<ly-4)b.classList.add('hid');ly=y},{passive:true})})();</script>
+setInterval(()=>{const b=f();if(b&&(document.body.dataset.empty==='1'||document.documentElement.scrollHeight<=innerHeight+120))b.classList.remove('hid')},800);
+addEventListener('scroll',()=>{const b=f(),y=scrollY;if(!b)return;if((document.body.dataset.empty==='1'||document.documentElement.scrollHeight<=innerHeight+120)){b.classList.remove('hid');ly=y;return}if(y<80)b.classList.add('hid');else if(y>ly+4)b.classList.remove('hid');else if(y<ly-4)b.classList.add('hid');ly=y},{passive:true})})();</script>
 <style>
 :root{color-scheme:light;--bg:#fff6ef;--card:#ffffff;--ink:#2b2335;--soft:#7d7486;--line:#f0e6de;--plane:#f7efe8;--coral:#ff6b57;--coral2:#ff8f6b;--over:#e5484d;--ok:#22a065;--teal:#14a39a;--teal2:#3cc3a6}
 *{box-sizing:border-box;min-width:0}
@@ -197,7 +199,7 @@ body.emp .top{background:linear-gradient(150deg,var(--teal),var(--teal2))}
 </style>
 <main class="wrap">
 <section class="alerta per-only v-ini" id="alerta" hidden></section>
-<section class="card per-only v-ini"><div class="pgh"><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><div class="pgt"><h2>Próximos pagos</h2><p>Gestiona tus pagos y mantén el control de tus gastos.</p></div><button class="pgadd" id="pg-add">+ Agregar</button></div>
+<section class="card per-only v-ini"><div class="pgh"><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><div class="pgt"><h2>Próximos pagos</h2><p>Agrega todos los pagos que realizas durante el mes y aquí te avisaré cuándo vencen.</p></div><button class="pgadd" id="pg-add">+ Agregar</button></div>
   <div class="cnt" id="pg-cnt"></div><div id="pagos"></div><button class="pgmore" id="pg-more" hidden>Ver todos los pagos</button></section>
 <section class="card v-ini"><h2 id="res-t">Resumen</h2><p class="hint">Desliza hacia el costado para ver más.</p><ul class="res" id="res"></ul><div class="rdots" id="rdots"></div></section>
 <section class="card per-only v-mov mt-e" id="m4c"><h2>Tus últimos 4 meses</h2><p class="hint">Cuánto gastaste en total cada mes.</p><div class="m4" id="m4"></div><p class="m4t" id="m4t"></p></section>
@@ -345,7 +347,7 @@ body.emp .col .pillar{background:var(--teal)}
 .food small{color:#3f6b51;font-size:14px;display:block;margin-top:4px}
 </style>
 <section class="food per-only v-ini" id="comida" style="display:none!important"></section>
-<section class="card per-only v-ini"><h2>Tu presupuesto del mes</h2><p class="hint">Pon cuánto piensas gastar en cada cosa. La rayita oscura en cada barra marca ese monto.</p><div class="pres" id="pres"></div></section>
+<section class="card per-only v-ini"><h2>Tu presupuesto del mes</h2><p class="hint">Ingresa los montos aproximados que gastas para recibir un mejor cálculo de tu saldo.</p><div class="pres" id="pres"></div></section>
 </main>
 
 <style>
@@ -528,6 +530,8 @@ body.vmov .fab{display:none!important}
 .onb .lead{font-size:16px;line-height:1.45;color:var(--ink);margin:0 0 10px}
 .onb .baj{font-size:14px;line-height:1.45;color:var(--soft);margin:0;background:var(--plane);border-radius:14px;padding:12px 14px}
 .onb .amt{margin:26px 0 8px}
+.binfo{display:flex;gap:10px;align-items:flex-start}
+.binfo .ii{flex:none;width:22px;height:22px;border-radius:50%;border:1.6px solid #1e9457;color:#1e9457;display:grid;place-items:center;font:700 13px "Montserrat",sans-serif!important;font-style:normal;margin-top:1px}
 .onb .save{width:100%;margin-top:18px}
 .onb .skip{display:block;margin:14px auto 0;background:none;border:0;color:var(--coral);font:400 16px "Nunito",sans-serif;cursor:pointer}
 .hbud{display:block;width:100%;margin-top:12px;background:rgba(255,255,255,.2);border:0;border-radius:16px;padding:10px 14px;color:#fff;text-align:left;font:inherit;cursor:pointer}
@@ -539,10 +543,10 @@ body.vmov .fab{display:none!important}
 .hbud.over .bar i{background:#ffd3cf}
 </style>
 <div class="onb" id="onb" hidden>
-  <div class="ot"><div class="ob"><i>S</i>SachaBank</div><h2>Cuéntanos cuál es el presupuesto de tu hogar</h2></div>
+  <div class="ot"><div class="ob"><i>S</i>SachaBank</div><h2>¿Cuál es tu ingreso mensual?</h2></div>
   <div class="ow">
-    <p class="lead">Para tener un mejor control de tus gastos, cuéntanos cuánto es el presupuesto programado para tu hogar cada mes.</p>
-    <p class="baj">Ten en cuenta todos los pagos que realizas para tu hogar: luz, agua, gas, internet, celular, comida, alquiler, préstamos y todo lo que respecta a tu casa.</p>
+    <p class="lead">Así podremos ayudarte a llevar un mejor control de tus gastos.</p>
+    <div class="baj binfo"><span class="ii">i</span><span>Puedes ingresar tu sueldo, ingresos fijos o el monto presupuestado que quieres gestionar.</span></div>
     <div class="amt"><span>S/</span><input id="onb-m" inputmode="decimal" placeholder="0.00" aria-label="Presupuesto del hogar"></div>
     <div class="err" id="onb-err"></div>
     <button type="button" class="save" id="onb-ok">Continuar</button>
@@ -787,7 +791,7 @@ function renderPagos(){
   $('pagos').innerHTML=st.length?shown.map(x=>{const p=x.p;
     return `<div class="pg ${x.g}"><span class="cal ${x.due?x.cls:'gray'}">${x.due?`<b>${x.due.getDate()}</b><span>${MC3[x.due.getMonth()]}</span>`:'<b>?</b><span>día</span>'}</span><span class="pgdiv"></span>
     <button class="mid" data-pe="${esc(p.id)}"><span class="n">${esc(p.n)}<span class="spill ${x.cls}">${x.lab}</span></span><span class="st ${x.cls}">${esc(x.st)}</span><span class="m num">${p.m?fmt(p.m):'<span style="color:var(--soft);font-weight:700">Monto variable</span>'}</span></button>
-    ${x.cls==='done'?'<span class="okmark">✓</span>':`<button class="paid" data-pp="${esc(p.id)}" data-rm="${x.rm||''}">Ya pagué</button>`}</div>`}).join(''):'<p class="empty">Agrega tus pagos fijos (alquiler, luz, cuotas) y aquí te avisaré cuándo vencen.</p>';
+    ${x.cls==='done'?'<span class="okmark">✓</span>':`<button class="paid" data-pp="${esc(p.id)}" data-rm="${x.rm||''}">Ya pagué</button>`}</div>`}).join(''):'<p class="empty">Aún no tienes pagos registrados.</p>';
   if(pgF&&!st.length)$('pagos').innerHTML='<p class="empty">No tienes pagos en este estado.</p>';
   if(!pgF&&all.length&&!st.length)$('pagos').innerHTML='<p class="empty">Estás al día: no tienes pagos por pagar.</p>';
   {const np=all.filter(x=>x.g!=='done').length;$('h-np').textContent=np?String(np):''}
@@ -818,7 +822,7 @@ function renderAn(y,mo,gs,tg,by){
   const ks=new Set(movsP.filter(m=>m.f).map(m=>m.f.slice(0,7)));ks.add(today().slice(0,7));ks.add(ym);
   $('an-mes').innerHTML=[...ks].sort().reverse().map(k=>`<option value="${k}"${k===ym?' selected':''}>${MESES[+k.slice(5,7)-1]} ${k.slice(0,4)}</option>`).join('');
   const top=G.filter(c=>by[c.id]).sort((a,b)=>by[b.id]-by[a.id]);
-  $('an-top').innerHTML=top[0]?`<div class="l">${ico(top[0])}<div><small>Categoría con más gasto</small><b>${esc(top[0].n)}</b><div class="m num">${fmt(by[top[0].id])}</div></div></div><div class="ring" style="--p:${Math.round(by[top[0].id]/tg*100)};--k:${top[0].k}"><div><strong>${Math.round(by[top[0].id]/tg*100)}%</strong><span>del total</span></div></div>`:'<div class="l" style="grid-column:1/-1;width:100%"><div style="width:100%"><b>Aún no hay gastos este mes</b><button type="button" class="ebtn" data-reg="1">+ Registrar gasto</button></div></div>';
+  $('an-top').innerHTML=top[0]?`<div class="l">${ico(top[0])}<div><small>Categoría con más gasto</small><b>${esc(top[0].n)}</b><div class="m num">${fmt(by[top[0].id])}</div></div></div><div class="ring" style="--p:${Math.round(by[top[0].id]/tg*100)};--k:${top[0].k}"><div><strong>${Math.round(by[top[0].id]/tg*100)}%</strong><span>del total</span></div></div>`:'<div class="l" style="grid-column:1/-1;width:100%"><div style="width:100%"><p class="emsg">Aún no hay gastos este mes</p><button type="button" class="ebtn" data-reg="1">+ Registrar gasto</button></div></div>';
   document.querySelector('#anc .anst').style.display=top.length?'':'none';$('an-cmp').style.display=top.length?'':'none';
   $('an-cats').innerHTML=top.map(c=>`<button type="button" class="anrow" data-c="${c.id}">${ico(c)}<div><div class="t"><span>${esc(c.n)}</span><span>${Math.round(by[c.id]/tg*100)}%</span></div><span class="bar"><i style="width:${by[c.id]/tg*100}%;background:${c.k}"></i></span></div><span class="v num">${fmt(by[c.id])}</span></button>`).join('');
   const pd=new Date(y,mo-2,1),pk=pd.getFullYear()+'-'+pad(pd.getMonth()+1),pg=movsP.filter(m=>m.t==='g'&&m.f&&m.f.slice(0,7)===pk).reduce((a,m)=>a+m.m,0),pn=MESES[pd.getMonth()];
@@ -839,7 +843,8 @@ function renderRes(y,mo,mm,gs,tg,ti,by,tp){
   const nm=MESES[mo-1],t=today(),cur=ym===t.slice(0,7);
   $('res-t').textContent='Resumen de '+nm;
   const L=[],card=(c,h,body)=>L.push(`<li class="rc"><div class="rh">${ico(c)}<b>${h}</b></div><div class="rb">${body}</div></li>`);
-  if(!gs.length){card({k:'#8a8f98',i:'dots'},'Aún no hay gastos este mes','<button type="button" class="ebtn" data-reg="1">+ Registrar gasto</button>');$('res').innerHTML=L.join('');return}
+  $('res').closest('section').style.display=gs.length?'':'none';document.body.dataset.empty=gs.length?'0':'1';
+  if(!gs.length){$('res').innerHTML='';$('rdots').innerHTML='';return}
   // 1. día con más gastos
   const dd={};gs.forEach(m=>dd[m.f]=(dd[m.f]||0)+m.m);const dk=Object.keys(dd).sort((a,b)=>dd[b]-dd[a])[0];
   const d=dOf(dk),dn=DIAS[d.getDay()];
@@ -927,8 +932,9 @@ $('h-gasto').onclick=()=>{cerrarHome();openForm()};
 $('h-pend').onclick=()=>{cerrarHome();setVista('ini');setTimeout(()=>$('pg-cnt').closest('.card').scrollIntoView({behavior:'smooth',block:'start'}),60)};
 let onbSkip=false;
 function openOnb(){$('onb-err').textContent='';$('onb-m').value=+pres.hogar>0?(+pres.hogar).toFixed(2):'';$('onb').hidden=false;setTimeout(()=>$('onb-m').focus(),60)}
+$('onb-m').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('onb-ok').click()}};
 $('onb-skip').onclick=()=>{onbSkip=true;$('onb').hidden=true};
-$('onb-ok').onclick=async()=>{const v=parseFloat($('onb-m').value.replace(/[^\d.,]/g,'').replace(',','.'));if(!(v>0)){$('onb-err').textContent='Escribe un monto mayor a cero.';return}
+$('onb-ok').onclick=async()=>{let t=$('onb-m').value.replace(/[^\d.,]/g,'');t=/^\d{1,3}(,\d{3})+(\.\d+)?$/.test(t)?t.replace(/,/g,''):t.replace(/,/g,'.');const v=parseFloat(t);if(!(v>0)){$('onb-err').textContent='Escribe tu ingreso mensual, por ejemplo 3500.';$('onb-m').focus();return}
   pres.hogar=Math.round(v*100)/100;$('onb').hidden=true;render();await savePres()};
 $('hbud').onclick=()=>openOnb();
 $('h-ini').onclick=()=>{cerrarHome();setVista('ini');if(modo==='per'&&!onbSkip&&(presReady||local)&&!(+pres.hogar>0))openOnb()};
