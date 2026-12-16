@@ -336,6 +336,12 @@ body.emp .col .pillar{background:var(--teal)}
 .pres label{font-weight:800;display:flex;align-items:center;gap:10px}
 .pres label .ico{width:32px;height:32px;border-radius:10px}
 .pres label .ico svg{width:17px;height:17px}
+.pbar{grid-column:1/-1;margin:-2px 0 10px;padding-bottom:12px;border-bottom:1px solid var(--line)}.pbar:empty{display:none}
+.pbar .pt{display:flex;justify-content:space-between;font-size:13px;color:var(--soft)}.pbar .pt b{color:var(--ink);font-weight:600}
+.pbt{display:block;height:10px;background:var(--plane);border-radius:6px;overflow:hidden;margin:6px 0 4px}.pbt i{display:block;height:100%;border-radius:6px}
+.pbt i.pk-ok{background:#22a065}.pbt i.pk-warn{background:#e0a92b}.pbt i.pk-over{background:#e5484d}
+.pq{font-size:12px}.pk-ok{color:#1e9457}.pk-warn{color:#a87a10}.pk-over{color:#d23c3c}
+.pt .pk-ok,.pt .pk-warn,.pt .pk-over{font-weight:600}
 .money{display:flex;align-items:center;border:2px solid var(--line);border-radius:14px;background:#fff;padding:0 10px;height:46px}
 .money span{color:var(--soft);margin-right:4px;font-weight:700}
 .money input{border:0;background:none;font:inherit;font-size:16px;font-weight:800;width:100%;color:var(--ink);outline:none;text-align:right}
@@ -457,7 +463,7 @@ body{padding-bottom:180px!important}
     <button type="button" id="h-movs"><span class="hc"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span>Mis movimientos</button>
   </div>
   <button type="button" class="hl" id="h-help">¿Necesitas ayuda?</button>
-  <div class="hhelp" id="h-hp" hidden><b>Registrar gasto</b>: anota lo que acabas de gastar.<br><b>Pagos pendientes</b>: mira lo que te falta pagar (el número rojo te dice cuántos).<br><b>Mis movimientos</b>: revisa todo lo que gastaste.<br><button type="button" class="hl" id="h-name" style="margin:8px 0 0;padding:0">Cambiar mi nombre</button><br><button type="button" class="hl" id="h-imp" style="margin:8px 0 0;padding:0">Cargar mis datos desde un archivo</button><br><button type="button" class="hl" id="h-exp" style="margin:8px 0 0;padding:0">Guardar una copia de mis datos</button><input type="file" id="h-file" accept=".json,application/json" hidden><span id="h-imsg" style="display:block;font-size:13px;margin-top:6px"></span></div>
+  <div class="hhelp" id="h-hp" hidden><b>Registrar gasto</b>: anota lo que acabas de gastar.<br><b>Pagos pendientes</b>: mira lo que te falta pagar (el número rojo te dice cuántos).<br><b>Mis movimientos</b>: revisa todo lo que gastaste.<br><button type="button" class="hl" id="h-name" style="margin:8px 0 0;padding:0">Cambiar mi nombre</button><br><button type="button" class="hl" id="h-imp" style="margin:8px 0 0;padding:0">Cargar mis datos desde un archivo</button><br><button type="button" class="hl" id="h-exp" style="margin:8px 0 0;padding:0">Guardar una copia de mis datos</button><br><button type="button" class="hl" id="h-reset" style="margin:8px 0 0;padding:0;color:#c0392b">Borrar mis datos y empezar de cero</button><input type="file" id="h-file" accept=".json,application/json" hidden><span id="h-imsg" style="display:block;font-size:13px;margin-top:6px"></span></div>
   <div id="h-nf" hidden><input class="txt" id="h-in" maxlength="30" placeholder="Tu nombre o apodo"><button type="button" class="hb2" id="h-save" style="height:52px">Guardar</button></div>
 </div></div>
 <style>
@@ -734,8 +740,12 @@ function render(){
       $('prl').innerHTML=ps.length?ps.map(x=>`<button class="mrow" data-pe="${esc(x.p.id)}"><span><b>${esc(x.p.n)}</b><span class="ms">${x.due?fdD(x.due):'Sin día'} | <span class="spill ${x.cls}">${x.lab}</span></span></span><span class="ma num pend">${x.p.m?fmt(x.p.m):'Variable'}</span><span class="chev">›</span></button>`).join(''):'<p class="empty">No tienes pagos programados pendientes.</p>'}
   }
   // presupuesto
-  if(!$('pres').childElementCount)$('pres').innerHTML=CATS_P.filter(c=>c.t==='g').map(c=>`<label for="p-${c.id}">${ico(c)}${esc(c.n)}</label><div class="money"><span>S/</span><input id="p-${c.id}" data-p="${c.id}" inputmode="decimal" placeholder="0.00"></div>`).join('')+`<div class="ptot"><span>Total del mes</span><span class="num" id="p-tot"></span></div>`;
-  CATS_P.filter(c=>c.t==='g').forEach(c=>{const i=$('p-'+c.id);if(document.activeElement!==i)i.value=pres[c.id]?(+pres[c.id]).toFixed(2):'';i.disabled=!presReady&&!local});
+  if(!$('pres').childElementCount)$('pres').innerHTML=CATS_P.filter(c=>c.t==='g').map(c=>`<label for="p-${c.id}">${ico(c)}${esc(c.n)}</label><div class="money"><span>S/</span><input id="p-${c.id}" data-p="${c.id}" inputmode="decimal" placeholder="0.00"></div><div class="pbar" id="pb-${c.id}"></div>`).join('')+`<div class="ptot"><span>Total del mes</span><span class="num" id="p-tot"></span></div>`;
+  CATS_P.filter(c=>c.t==='g').forEach(c=>{const i=$('p-'+c.id);if(document.activeElement!==i)i.value=pres[c.id]?(+pres[c.id]).toFixed(2):'';i.disabled=!presReady&&!local;
+    const sp=by[c.id]||0,pv=+pres[c.id]||0,bx=$('pb-'+c.id);if(!bx)return;
+    if(!pv){bx.innerHTML=sp?`<div class="pt"><span>Llevas <b class="num">${fmt(sp)}</b></span><span>Pon tu presupuesto</span></div>`:'';return}
+    const pct=sp/pv*100,k=pct>=100?'pk-over':pct>=80?'pk-warn':'pk-ok';
+    bx.innerHTML=`<div class="pt"><span><b class="num">${fmt(sp)}</b> de ${fmt(pv)}</span><span class="${k}">${Math.round(pct)}%</span></div><span class="pbt"><i class="${k}" style="width:${Math.min(100,pct)}%"></i></span><div class="pq ${k}">${pct>=100?'Te pasaste por '+fmt(sp-pv):'Te quedan '+fmt(pv-sp)}</div>`});
   $('p-tot').textContent=fmt(CATS_P.reduce((a,c)=>a+(c.t==='g'?(+pres[c.id]||0):0),0));
   // comida promedio
   const cm={};movsP.filter(m=>m.t==='g'&&m.c==='comida').forEach(m=>{const k=m.f.slice(0,7);cm[k]=(cm[k]||0)+m.m});
@@ -939,6 +949,7 @@ $('onb-ok').onclick=async()=>{let t=$('onb-m').value.replace(/[^\d.,]/g,'');t=/^
 $('hbud').onclick=()=>openOnb();
 $('h-ini').onclick=()=>{cerrarHome();setVista('ini');if(modo==='per'&&!onbSkip&&(presReady||local)&&!(+pres.hogar>0))openOnb()};
 $('h-movs').onclick=()=>{cerrarHome();setVista('mov')};
+$('h-reset').onclick=()=>{if(!confirm('¿Borrar todos tus datos de este celular y empezar de cero?'))return;['gastos-hogar-local','gastos-apodo','gastos-cats','gastos-ultimo-pago'].forEach(k=>localStorage.removeItem(k));localStorage.setItem(LK,JSON.stringify({movs:[],movsE:[],pres:{},pagos:[]}));location.reload()};
 $('h-imp').onclick=()=>$('h-file').click();
 $('h-file').onchange=async e=>{const f=e.target.files[0];if(!f)return;
   try{const o=JSON.parse(await f.text());if(!Array.isArray(o.movs))throw 0;
