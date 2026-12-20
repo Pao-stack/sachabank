@@ -592,6 +592,16 @@ input.bad{border-color:#e5484d!important;box-shadow:0 0 0 1px #e5484d}
 .pncb{position:relative;margin-top:10px;background:var(--plane);border-radius:16px;padding:12px}
 .pncx{position:absolute;top:8px;right:8px;width:30px;height:30px;border:0;border-radius:50%;background:#fff;color:var(--ink);font-size:14px;cursor:pointer;display:grid;place-items:center}
 button,.save,.ghost,.fab,.qadd,.ebtn,.seg button,.tlink,select{font-weight:400!important}
+.wzbx.one{position:sticky;top:0;z-index:3}.wzbx.one .bx{flex-wrap:wrap;box-shadow:0 6px 14px rgba(0,0,0,.05)}
+.wzprog{width:100%;flex-basis:100%;margin-top:4px}.wzprog .pbt{display:block;height:8px;border-radius:6px;background:#eee;overflow:hidden}.wzprog .pbt i{display:block;height:100%;border-radius:6px;transition:width .25s}
+.wzpr{display:flex;justify-content:space-between;gap:8px;font-size:13px;margin-top:6px}.wzpr #wz-asgl{color:var(--soft)}#wz-rest{font-weight:500}
+.wzsin{display:none!important}
+.wzaf.pncb{flex-wrap:wrap;padding:40px 12px 12px}
+.ptot{display:none!important}
+.rc .rb{padding-left:54px;box-sizing:border-box}.rc .rr{grid-template-columns:minmax(0,1fr) auto!important;column-gap:10px!important}.rc .rr span:nth-child(odd){white-space:normal!important}
+.cvtabs{background:var(--plane)!important;box-shadow:none!important}
+.cvtabs button.on{background:#fff!important;color:var(--ink)!important;font-weight:500!important;box-shadow:0 1px 3px rgba(0,0,0,.06)!important}
+.pgadd{background:#fff!important;color:var(--coral)!important;border:1.5px solid var(--coral)!important;box-shadow:none!important;font-weight:400!important}
 .wzok{width:72px;height:72px;border-radius:50%;background:#e9f6ee;color:#1e9457;display:grid;place-items:center;font-size:36px;margin:10px auto 14px}
 
 .onb .ot{background:linear-gradient(160deg,var(--coral),var(--coral2));color:#fff;padding:max(22px,env(safe-area-inset-top,0px)) 22px 26px;border-radius:0 0 28px 28px}
@@ -626,7 +636,6 @@ button,.save,.ghost,.fab,.qadd,.ebtn,.seg button,.tlink,select{font-weight:400!i
       <div class="wzc"><div class="wzl">Fecha de inicio</div><div class="wzs">Desde cuándo quieres que comience tu periodo.</div>
         <div class="dwrap"><input class="txt" id="onb-f" type="date"></div><div class="wzh2 bad" id="onb-fh" hidden>Elige la fecha de inicio de tu periodo.</div></div>
       <div class="wzper" id="onb-per" hidden></div>
-      <div class="baj binfo wznote"><span class="ii">i</span><span>Puedes modificar este periodo más adelante si lo necesitas.</span></div>
       <div class="err" id="onb-err"></div>
       <button type="button" class="save" id="onb-ok">Continuar →</button>
       <button type="button" class="skip" id="onb-skip" hidden>Cancelar</button>
@@ -634,12 +643,12 @@ button,.save,.ghost,.fab,.qadd,.ebtn,.seg button,.tlink,select{font-weight:400!i
     <div class="wzp" id="wz2" hidden>
       <h2 class="wzh">Define tu presupuesto</h2>
       <p class="lead">Distribuye tu ingreso mensual por categorías y controla tus gastos.</p>
-      <div class="wzbx one"><div class="bx"><span class="ico" data-ic="cash"></span><div><small>Ingreso para gestionar</small><b class="num" id="wz-ing"></b></div></div></div>
-      <div class="wzwarn" id="wz-warn"></div>
+      <div class="wzbx one"><div class="bx"><span class="ico" data-ic="cash"></span><div><small>Ingreso para gestionar</small><b class="num" id="wz-ing"></b></div><div class="wzprog"><span class="pbt"><i id="wz-bar"></i></span><div class="wzpr"><span id="wz-rest"></span><span id="wz-asgl"></span></div></div></div></div>
+      <div class="wzwarn" id="wz-warn" hidden></div>
       <div class="wzct"><span>Tus categorías</span><span class="wzcn" id="wz-cnt"></span></div>
       <div id="wz-rows"></div>
       <div id="wz-add" class="wzadd"><button type="button" class="ghost" id="wz-addb">+ Agregar categoría</button>
-        <div id="wz-addf" class="wzaf" hidden><input class="txt" id="wz-addi" maxlength="20" placeholder="Ej. Mascota, Colegio, Salud"><button type="button" class="ghost" id="wz-addok" style="height:48px;flex:none">Crear</button></div></div>
+        <div id="wz-addf" class="wzaf pncb" hidden><button type="button" class="pncx" id="wz-addx" aria-label="Cerrar">✕</button><input class="txt" id="wz-addi" maxlength="20" placeholder="Ej. Mascota, Colegio, Salud"><button type="button" class="ghost" id="wz-addok" style="height:48px;flex:none">Crear</button></div></div>
       <div class="err" id="wz-err"></div>
       <div class="wzsin"><div class="r sa"><span>Sin asignar</span><b class="num" id="wz-sin"></b></div><div class="wzs" id="wz-sinh"></div></div>
       <div class="wzh2" id="wz-req" style="text-align:center;margin:12px 0 0">Pon un monto en todas las categorías para guardar.</div>
@@ -647,7 +656,7 @@ button,.save,.ghost,.fab,.qadd,.ebtn,.seg button,.tlink,select{font-weight:400!i
     </div>
   </div>
 </div>
-<div class="wzm" id="wz3" hidden><div class="wzmc"><div class="wzok">✓</div><h2 class="wzh" style="text-align:center">¡Listo!</h2><p class="lead" style="text-align:center;color:var(--soft)">Hemos guardado tus datos y empezaremos a gestionarlos ahora.</p><button type="button" class="save" id="wz-go">Ir a mi inicio</button></div></div>
+<div class="wzm" id="wz3" hidden><div class="wzmc"><div class="wzok">✓</div><h2 class="wzh" style="text-align:center">¡Listo!</h2><p class="lead" style="text-align:center;color:var(--soft)">Hemos guardado tus datos y empezaremos a gestionarlos ahora.</p><button type="button" class="save" id="wz-go">Ir a inicio</button></div></div>
 <div class="scrim" id="scrim2"><form class="sheet" id="pform" autocomplete="off">
   <button type="button" class="fx" id="pf-x" aria-label="Cerrar">✕</button>
   <h2 id="pf-t">Nuevo pago</h2>
@@ -1098,6 +1107,9 @@ $('onb-ok').onclick=()=>{const v=wzNum($('onb-m').value);if(!v){wzMErr('Escribe 
 function wzTot(){return CATS_P.filter(c=>c.t==='g'&&wzOn[c.id]).reduce((a,c)=>a+(+wzA[c.id]||0),0)}
 function wzSum(){const ing=wzNum($('onb-m').value),t=Math.round(wzTot()*100)/100,sin=Math.round((ing-t)*100)/100;
   $('wz-ing').textContent=fmt(ing);$('wz-sin').textContent=fmt(sin);$('wz-sin').closest('.wzsin').className='wzsin'+(sin<0?' neg':'');
+  const pc=ing>0?t/ing*100:0;$('wz-bar').style.width=Math.min(100,pc)+'%';$('wz-bar').className=sin<0?'pk-over':'pk-ok';
+  $('wz-rest').className=sin<0?'pk-over':'pk-ok';$('wz-rest').textContent=sin>0?'Te faltan '+fmt(sin)+' por asignar':sin===0?'¡Cubriste todo tu ingreso!':'Te pasaste por '+fmt(-sin);
+  $('wz-asgl').textContent='Asignado '+fmt(t);
   $('wz-sinh').textContent=sin>=0?'Puedes asignar hasta '+fmt(sin)+' más.':'Te pasaste por '+fmt(-sin)+'. Baja algún monto.';
   $('wz-warn').className='wzwarn'+(sin<0?' bad':'');$('wz-warn').innerHTML='<b>Recuerda:</b> el presupuesto total no puede superar tu ingreso para gestionar de '+fmt(ing)+'.';
   const fal=CATS_P.filter(c=>c.t==='g'&&!(+wzA[c.id]>0)).length;$('wz-save').disabled=sin<0||fal>0;$('wz-req').hidden=!(fal>0)}
@@ -1111,7 +1123,9 @@ $('wz-rows').onclick=async e=>{const b=e.target.closest('[data-ren]');if(!b)retu
   $('wz-err').textContent='';c.n=n;await saveCustom(L);wzRows()};
 $('wz-rows').oninput=e=>{const m=e.target.dataset.m;if(m){wzA[m]=wzNum(e.target.value);wzSum()}};
 $('wz-rows').onchange=e=>{const o=e.target.dataset.on;if(o){wzOn[o]=e.target.checked;wzRows()}};
-$('wz-addb').onclick=()=>{$('wz-addf').hidden=!$('wz-addf').hidden;if(!$('wz-addf').hidden)$('wz-addi').focus()};
+function wzAddClose(){$('wz-addf').hidden=true;$('wz-addi').value='';$('wz-err').textContent=''}
+$('wz-addx').onclick=wzAddClose;
+$('wz-addb').onclick=()=>{if(!$('wz-addf').hidden){wzAddClose();return}$('wz-addf').hidden=false;$('wz-err').textContent='';if(!$('wz-addf').hidden)$('wz-addi').focus()};
 $('wz-addok').onclick=async()=>{const n=$('wz-addi').value.trim().slice(0,20),cu=CATS_P.filter(c=>c.t==='g');
   if(!n){$('wz-err').textContent='Escribe un nombre para la categoría.';return}
   if(cu.length>=MAXC){$('wz-err').textContent='Llegaste al máximo de '+MAXC+' categorías.';return}
