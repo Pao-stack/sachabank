@@ -44,6 +44,9 @@ h1,h2,h3,.mh,.anst,.num,#gastado,#saldo,#ingresos,#queda,.vdm,.ring strong,.anto
 input[type=date].txt,#pf-dia,#onb-d{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231e9457' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='3'/%3E%3Cpath d='M3 10h18M8 3v4M16 3v4'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 14px center!important;background-size:20px 20px!important;padding-right:46px!important;position:relative}
 input[type=date]::-webkit-calendar-picker-indicator{opacity:0;position:absolute;right:0;top:0;width:52px;height:100%;cursor:pointer}
 input[type=date]{-webkit-appearance:none;appearance:none;min-height:52px;text-align:left}
+input[type=date]::-webkit-date-and-time-value{text-align:left!important;margin:0!important}
+input[type=date]::-webkit-datetime-edit{padding:0;text-align:left}
+input[type=date]{display:block;width:100%;box-sizing:border-box;line-height:normal}
 #pf-dia::-webkit-inner-spin-button,#pf-dia::-webkit-outer-spin-button,#onb-d::-webkit-inner-spin-button,#onb-d::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}#pf-dia,#onb-d{-moz-appearance:textfield}
 .anrow .t span:first-child,.pres label,.cb,#nc-list .chip{font-weight:500!important}
 select.txt,select.ansel{-webkit-appearance:none;appearance:none;background-color:#fff;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b6478' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 12px center!important;background-size:16px 16px!important;padding:0 38px 0 14px!important;line-height:1.2;text-overflow:ellipsis}
@@ -111,6 +114,8 @@ body.emp .top{background:linear-gradient(150deg,var(--teal),var(--teal2))}
 .back{display:inline-flex;align-items:center;gap:4px;background:rgba(255,255,255,.22);border:0;color:#fff;border-radius:999px;height:34px;padding:0 14px;font-weight:800;font-size:14px;cursor:pointer;margin-bottom:10px}
 .status{font-size:13px;text-align:center;margin-top:12px;opacity:.95}
 .share{display:flex;justify-content:center;margin-top:8px;--claude-color:#fff;--claude-background:rgba(255,255,255,.22)}
+body:not(.emp) .trio>div:nth-child(2){display:none!important}
+body:not(.emp) .trio{grid-template-columns:1fr 1fr!important}
 </style>
 <header class="top"><div class="wrap">
   <button type="button" class="back" id="back">‹ Atrás</button>
@@ -636,7 +641,7 @@ body.vmov .fab{display:none!important}
   <div class="lab">Categoría</div><select class="txt" id="pf-c"></select>
   <div class="lab">Monto (déjalo vacío si cambia cada mes)</div><input class="txt" id="pf-m" inputmode="decimal" placeholder="S/ 0.00">
   <div class="lab">¿Cada cuánto?</div><div class="seg"><button type="button" id="pf-fm">Cada mes</button><button type="button" id="pf-fu">Una sola vez</button></div>
-  <div id="pf-wm"><div class="lab">Día del mes en que vence</div><input class="txt" id="pf-dia" type="number" min="1" max="31" inputmode="numeric" placeholder="Ej. 5"></div>
+  <div id="pf-wm"><div class="lab">¿Qué día vence?</div><input class="txt" id="pf-diaf" type="date"><input type="hidden" id="pf-dia"><p class="hint" id="pf-diah" style="margin:6px 0 0">Elige una fecha y se repetirá ese día cada mes.</p></div>
   <div id="pf-wu" hidden><div class="lab">Fecha en que vence</div><input class="txt" id="pf-fecha" type="date"></div>
   <div class="lab">¿Cómo lo pagas normalmente? (opcional)</div><select class="txt" id="pf-p"></select>
   <div class="err" id="pf-err"></div>
@@ -755,7 +760,7 @@ function render(){
   else $('queda').textContent=fmt(movs.filter(m=>m.t==='g').reduce((a,m)=>a+m.m,0));
   {const hb=modo==='per'?(+pres.hogar||0):0;
   if(modo==='per'&&!(ti>0)&&hb>0){$('t3-box').className='saldo'+(hb-tg<0?' neg':'');$('queda').textContent=fmt(hb-tg)}
-  $('hbud').hidden=!(hb>0);if(hb>0){const q=hb-tg;$('hbud').className='hbud'+(q<0?' over':'');$('hbud').innerHTML=`<div class="r"><span>Presupuesto del hogar</span><b class="num">${fmt(hb)}</b></div><span class="bar"><i style="width:${Math.min(100,tg/hb*100)}%"></i></span><div class="r s"><span>${q>=0?'Te queda '+fmt(q):'Te pasaste por '+fmt(-q)}</span><span>${Math.round(tg/hb*100)}% usado</span></div>`}}
+  $('hbud').hidden=!(hb>0);if(hb>0){const q=hb-tg;$('hbud').className='hbud'+(q<0?' over':'');$('hbud').innerHTML=`<div class="r"><span>Presupuesto del mes</span><b class="num">${fmt(hb)}</b></div><span class="bar"><i style="width:${Math.min(100,tg/hb*100)}%"></i></span><div class="r s"><span>${q>=0?'Te queda '+fmt(q):'Te pasaste por '+fmt(-q)}</span><span>${Math.round(tg/hb*100)}% usado</span></div>`}}
   // categorías
   const by={};gs.forEach(m=>by[m.c]=(by[m.c]||0)+m.m);
   const P=modo==='per'?pres:{};
@@ -886,7 +891,7 @@ function openPago(p){pEdit=p||null;pDel=false;$('pf-err').textContent='';$('pf-t
   $('pf-c').innerHTML=GP.map(c=>`<option value="${c.id}">${esc(c.n)}</option>`).join('');
   $('pf-p').innerHTML='<option value="">Sin indicar</option>'+PAYS.map(x=>`<option value="${x.id}">${esc(x.n)}</option>`).join('');
   $('pf-n').value=p?p.n:'';$('pf-c').value=p&&CB[p.c]?p.c:'fijos';$('pf-m').value=p&&p.m?(+p.m).toFixed(2):'';
-  $('pf-dia').value=p&&p.dia?p.dia:'';$('pf-fecha').value=p&&p.fecha?p.fecha:'';$('pf-p').value=p&&p.p?p.p:'';
+  $('pf-dia').value=p&&p.dia?p.dia:'';{const t=today(),d=p&&p.dia?Math.min(+p.dia,new Date(+t.slice(0,4),+t.slice(5,7),0).getDate()):0;$('pf-diaf').value=d?t.slice(0,8)+pad(d):'';pfDiaH()}$('pf-fecha').value=p&&p.fecha?p.fecha:'';$('pf-p').value=p&&p.p?p.p:'';
   setFq(p&&p.fq==='u'?'u':'m');$('pf-del').hidden=!p;$('pf-del').textContent='Eliminar';$('scrim2').classList.add('open')}
 function setFq(f){pFq=f;$('pf-fm').classList.toggle('on',f==='m');$('pf-fu').classList.toggle('on',f==='u');$('pf-wm').hidden=f!=='m';$('pf-wu').hidden=f!=='u'}
 function renderResE(mo,gs,tg,ti,by){
@@ -1042,7 +1047,9 @@ function openOnb(){$('onb-err').textContent='';$('wz-err').textContent='';$('onb
 $('onb-m').oninput=()=>{$('onb-ck').hidden=!wzNum($('onb-m').value)};
 $('onb-f').onchange=$('onb-f').oninput=()=>wzPer();
 $('onb-m').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('onb-ok').click()}};
-document.addEventListener('click',e=>{const i=e.target.closest('input[type=date]');if(i&&i.showPicker){try{i.showPicker()}catch(x){}}});
+function pfDiaH(){const v=$('pf-diaf').value;$('pf-dia').value=v?+v.slice(8,10):'';$('pf-diah').textContent=v?'Vence el día '+(+v.slice(8,10))+' de cada mes.':'Elige una fecha y se repetirá ese día cada mes.'}
+$('pf-diaf').onchange=$('pf-diaf').oninput=pfDiaH;
+document.addEventListener('click',e=>{const i=e.target.closest('input[type=date]');if(i&&i.showPicker&&matchMedia('(pointer:fine)').matches){try{i.showPicker()}catch(x){}}});
 $('onb-skip').onclick=()=>{onbSkip=true;$('onb').hidden=true};
 $('wz-back').onclick=()=>{if(wzStep===2)wzGo(1)};
 $('onb-ok').onclick=()=>{const v=wzNum($('onb-m').value);if(!v){$('onb-err').textContent='Escribe el monto que quieres gestionar, por ejemplo 3500.';$('onb-m').focus();return}
