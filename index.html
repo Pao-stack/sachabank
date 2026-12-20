@@ -532,6 +532,44 @@ body.vmov .fab{display:none!important}
 <style>
 .onb{position:fixed;inset:0;z-index:22;background:#fff;overflow:auto;display:flex;flex-direction:column}
 .onb[hidden]{display:none!important}
+.wz .wzt{display:flex;align-items:center;justify-content:space-between;padding:max(14px,env(safe-area-inset-top,0px)) 16px 4px}
+.wz .wzt .ob{color:var(--ink);margin:0;font-size:18px}.wz .wzt .ob i{background:var(--coral);color:#fff}
+.wzb{width:36px;height:36px;border:0;border-radius:50%;background:var(--plane);font-size:24px;line-height:1;color:var(--ink);cursor:pointer}
+.wzb.off{visibility:hidden}
+.steps{display:flex;align-items:center;gap:6px;margin:6px 0 20px}.steps i{flex:1;height:2px;background:#e6e6e6;border-radius:2px}
+.steps .st{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;color:var(--soft)}
+.steps .st b{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#eee;color:var(--soft);font:700 13px "Montserrat",sans-serif!important}
+.steps .st.on b{background:var(--coral);color:#fff}.steps .st.on span{color:var(--ink);font-weight:500}
+.steps .st.ok b{background:#1e9457;color:#fff}.steps i.ok{background:#1e9457}
+.wzh{font-size:22px;margin:0 0 8px;color:var(--ink)}
+.wz .lead{font-size:15px;color:var(--soft)}
+.wzc{border:1px solid #ececec;border-radius:16px;padding:14px;margin-top:14px}
+.wzl{font-weight:500;font-size:15px;color:var(--ink)}.wzs{font-size:13px;color:var(--soft);margin:2px 0 10px;line-height:1.4}
+.wzi{display:flex;align-items:center;gap:8px;border:1px solid #e3e3e3;border-radius:12px;padding:0 12px;height:50px}
+.wzi span{color:var(--soft)}.wzi input{flex:1;border:0;outline:0;font:600 18px "Montserrat",sans-serif!important;min-width:0;background:none}
+.wzi em{font-style:normal;color:#fff;background:#1e9457;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:13px}
+.wzper{margin-top:14px;background:#e9f6ee;border-radius:14px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;color:#14532d;font-size:14px}
+.wzper b{display:block;font-size:12px;font-weight:500;color:#1e9457;margin-bottom:2px}.wzper .d{flex:none;background:#fff;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:600;color:#1e9457}
+.wznote{margin-top:12px;background:#fff6ec!important}.wznote .ii{border-color:var(--coral)!important;color:var(--coral)!important}
+.wzsum{background:var(--plane);border-radius:16px;padding:14px;margin:6px 0 4px}
+.wzsum .r{display:flex;justify-content:space-between;gap:8px;font-size:14px;color:var(--soft);padding:3px 0}.wzsum .r b{color:var(--ink);font-size:15px}
+.wzsum .r.sa{border-top:1px solid #e4e4e4;margin-top:6px;padding-top:9px}.wzsum .r.sa b{color:#1e9457}.wzsum .r.sa.neg b{color:#c0392b}
+.wzsum .wzs{margin:2px 0 0}
+.wzct{display:flex;justify-content:space-between;align-items:center;margin:18px 0 8px;font-weight:500;color:var(--ink)}.wzcn{font-size:12px;color:var(--soft);font-weight:400}
+.wzr{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #f0f0f0}
+.wzr input[type=checkbox]{width:20px;height:20px;accent-color:#1e9457;flex:none;margin:0}
+.wzr .nm{flex:1;min-width:0;font-size:15px;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wzr .mi{width:108px;flex:none;display:flex;align-items:center;gap:4px;border:1px solid #e3e3e3;border-radius:10px;padding:0 8px;height:40px}
+.wzr .mi span{font-size:12px;color:var(--soft)}.wzr .mi input{width:100%;border:0;outline:0;background:none;font-size:15px;text-align:right;min-width:0}
+.wzr.off .nm,.wzr.off .ico{opacity:.4}.wzr.off .mi{background:#f6f6f6}
+.wzadd>.ghost{width:100%;margin-top:12px}
+.wzaf{display:flex;gap:8px;margin-top:10px}.wzaf[hidden]{display:none}.wzaf .txt{flex:1;min-width:0;width:auto}
+.wzsum .r b{text-align:right}
+.wzwarn{margin-top:14px;background:#fff8dc;border-radius:14px;padding:12px 14px;font-size:13px;line-height:1.45;color:#6b5200}
+.wzwarn.bad{background:#fde3e1;color:#8f1d22}
+.wz .save:disabled{opacity:.45}
+.wzok{width:72px;height:72px;border-radius:50%;background:#e9f6ee;color:#1e9457;display:grid;place-items:center;font-size:36px;margin:10px auto 14px}
+
 .onb .ot{background:linear-gradient(160deg,var(--coral),var(--coral2));color:#fff;padding:max(22px,env(safe-area-inset-top,0px)) 22px 26px;border-radius:0 0 28px 28px}
 .onb .ob{display:flex;align-items:center;gap:10px;font-weight:900;font-size:20px;margin-bottom:22px}
 .onb .ob i{width:36px;height:36px;border-radius:11px;background:#fff;color:var(--coral);display:grid;place-items:center;font-style:normal;font-size:21px}
@@ -552,17 +590,43 @@ body.vmov .fab{display:none!important}
 .hbud .bar i{display:block;height:100%;background:#fff;border-radius:6px}
 .hbud.over .bar i{background:#ffd3cf}
 </style>
-<div class="onb" id="onb" hidden>
-  <div class="ot"><div class="ob"><i>S</i>SachaBank</div><h2>¿Cuál es tu ingreso mensual?</h2></div>
+<div class="onb wz" id="onb" hidden>
+  <div class="wzt"><button type="button" class="wzb" id="wz-back" aria-label="Volver">‹</button><div class="ob"><i>S</i>SachaBank</div><span style="width:36px"></span></div>
   <div class="ow">
-    <p class="lead">Así podremos ayudarte a llevar un mejor control de tus gastos.</p>
-    <div class="baj binfo"><span class="ii">i</span><span>Puedes ingresar tu sueldo, ingresos fijos o el monto presupuestado que quieres gestionar.</span></div>
-    <div class="amt"><span>S/</span><input id="onb-m" inputmode="decimal" placeholder="0.00" aria-label="Presupuesto del hogar"></div>
-    <div class="lab" style="margin-top:14px">¿Qué día recibes tu ingreso? (opcional)</div><div class="dwrap"><input class="txt" id="onb-d" type="number" min="1" max="28" inputmode="numeric" placeholder="Ej. 25"></div>
-    <p class="hint" style="margin:6px 0 0">Tu mes se contará desde ese día hasta el día anterior del mes siguiente. Si lo dejas vacío, se cuenta del 1 al fin de mes.</p>
-    <div class="err" id="onb-err"></div>
-    <button type="button" class="save" id="onb-ok">Continuar</button>
-    <button type="button" class="skip" id="onb-skip">Lo haré después</button>
+    <div class="steps" id="wz-steps"><div class="st"><b>1</b><span>Periodo</span></div><i></i><div class="st"><b>2</b><span>Presupuesto</span></div><i></i><div class="st"><b>3</b><span>Listo</span></div></div>
+    <div class="wzp" id="wz1">
+      <h2 class="wzh">Configura tu periodo</h2>
+      <p class="lead">Indica el monto total que quieres gestionar y la fecha de inicio de tu periodo. Con esto podremos ayudarte a organizar y controlar tus gastos.</p>
+      <div class="wzc"><div class="wzl">Monto a gestionar</div><div class="wzs">Es el dinero total que administrarás en este periodo.</div>
+        <div class="wzi"><span>S/</span><input id="onb-m" inputmode="decimal" placeholder="0.00" aria-label="Monto a gestionar"><em id="onb-ck" hidden>✓</em></div></div>
+      <div class="wzc"><div class="wzl">Fecha de inicio</div><div class="wzs">Desde cuándo quieres que comience tu periodo.</div>
+        <div class="dwrap"><input class="txt" id="onb-f" type="date"></div></div>
+      <div class="wzper" id="onb-per" hidden></div>
+      <div class="baj binfo wznote"><span class="ii">i</span><span>Puedes modificar este periodo más adelante si lo necesitas.</span></div>
+      <div class="err" id="onb-err"></div>
+      <button type="button" class="save" id="onb-ok">Continuar →</button>
+      <button type="button" class="skip" id="onb-skip">Lo haré después</button>
+    </div>
+    <div class="wzp" id="wz2" hidden>
+      <h2 class="wzh">Define tu presupuesto</h2>
+      <p class="lead">Distribuye tu ingreso mensual por categorías y controla tus gastos.</p>
+      <div class="wzsum"><div class="r"><span>Ingreso registrado</span><b class="num" id="wz-ing"></b></div><div class="r"><span>Presupuesto asignado</span><b class="num" id="wz-asg"></b></div>
+        <div class="r sa"><span>Sin asignar</span><b class="num" id="wz-sin"></b></div><div class="wzs" id="wz-sinh"></div></div>
+      <div class="wzct"><span>Tus categorías</span><span class="wzcn" id="wz-cnt"></span></div>
+      <div id="wz-rows"></div>
+      <div id="wz-add" class="wzadd"><button type="button" class="ghost" id="wz-addb">+ Agregar categoría</button>
+        <div id="wz-addf" class="wzaf" hidden><input class="txt" id="wz-addi" maxlength="20" placeholder="Ej. Mascota, Colegio, Salud"><button type="button" class="ghost" id="wz-addok" style="height:48px;flex:none">Crear</button></div></div>
+      <div class="wzwarn" id="wz-warn"></div>
+      <div class="err" id="wz-err"></div>
+      <button type="button" class="save" id="wz-save">Guardar presupuesto</button>
+    </div>
+    <div class="wzp" id="wz3" hidden>
+      <div class="wzok">✓</div>
+      <h2 class="wzh" style="text-align:center">¡Todo listo!</h2>
+      <p class="lead" style="text-align:center">Tu periodo y tu presupuesto están configurados. Ya puedes empezar a registrar tus gastos.</p>
+      <div class="wzsum" id="wz-res"></div>
+      <button type="button" class="save" id="wz-go">Ir a mi inicio</button>
+    </div>
   </div>
 </div>
 <div class="scrim" id="scrim2"><form class="sheet" id="pform" autocomplete="off">
@@ -959,13 +1023,58 @@ $('back').onclick=()=>{const p=hist.pop();if(!p||p==='home'){$('home').hidden=fa
 $('h-gasto').onclick=()=>{cerrarHome();openForm()};
 $('h-pend').onclick=()=>{cerrarHome();setVista('ini');setTimeout(()=>$('pg-cnt').closest('.card').scrollIntoView({behavior:'smooth',block:'start'}),60)};
 let onbSkip=false;
-function openOnb(){$('onb-err').textContent='';$('onb-m').value=+pres.hogar>0?(+pres.hogar).toFixed(2):'';$('onb-d').value=DIA()>1?DIA():'';$('onb').hidden=false;setTimeout(()=>$('onb-m').focus(),60)}
+let wzStep=1,wzA={},wzOn={};
+const wzNum=v=>{let t=String(v||'').replace(/[^\d.,]/g,'');t=/^\d{1,3}(,\d{3})+(\.\d+)?$/.test(t)?t.replace(/,/g,''):t.replace(/,/g,'.');const n=parseFloat(t);return n>0?Math.round(n*100)/100:0};
+function wzPer(){const f=$('onb-f').value,el=$('onb-per');if(!f){el.hidden=true;return null}
+  const y=+f.slice(0,4),mo=+f.slice(5,7)-1,d=+f.slice(8,10);
+  if(d>28){el.hidden=false;el.innerHTML='<span>Por ahora elige un día entre el 1 y el 28 para que tu periodo se repita cada mes.</span>';return null}
+  const s0=new Date(y,mo,d),e=new Date(y,mo+1,d-1),n=Math.round((e-s0)/864e5)+1;
+  const lab=s0.getMonth()===e.getMonth()?`Del ${d} al ${e.getDate()} de ${MESES[mo]} de ${y}`:`Del ${d} de ${MESES[mo]}${s0.getFullYear()!==e.getFullYear()?' de '+y:''} al ${e.getDate()} de ${MESES[e.getMonth()]} de ${e.getFullYear()}`;
+  const sh=d+' '+MESES[mo].slice(0,3)+' – '+e.getDate()+' '+MESES[e.getMonth()].slice(0,3)+' '+e.getFullYear();
+  el.hidden=false;el.innerHTML=`<span><b>Tu periodo</b>${lab}</span><span class="d">${n} días</span>`;return {d,lab,n,sh}}
+function wzGo(n){wzStep=n;[1,2,3].forEach(i=>$('wz'+i).hidden=i!==n);
+  const st=$('wz-steps').children;[0,2,4].forEach((j,i)=>{st[j].className='st'+(i+1===n?' on':i+1<n?' ok':'')});[1,3].forEach((j,i)=>st[j].className=i+1<n?'ok':'');
+  $('wz-back').className='wzb'+(n===2?'':' off');$('onb').scrollTop=0;if(n===2)wzRows()}
+function openOnb(){$('onb-err').textContent='';$('wz-err').textContent='';$('onb-m').value=+pres.hogar>0?(+pres.hogar).toFixed(2):'';
+  $('onb-f').value=pres.ini&&DIA()===+pres.ini.slice(8,10)?pres.ini:prIni(perK(today()));
+  wzA={};wzOn={};CATS_P.filter(c=>c.t==='g').forEach(c=>{wzA[c.id]=+pres[c.id]||0;wzOn[c.id]=true});
+  $('onb-ck').hidden=!wzNum($('onb-m').value);wzPer();wzGo(1);$('onb').hidden=false;setTimeout(()=>$('onb-m').focus(),60)}
+$('onb-m').oninput=()=>{$('onb-ck').hidden=!wzNum($('onb-m').value)};
+$('onb-f').onchange=$('onb-f').oninput=()=>wzPer();
 $('onb-m').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('onb-ok').click()}};
 document.addEventListener('click',e=>{const i=e.target.closest('input[type=date]');if(i&&i.showPicker){try{i.showPicker()}catch(x){}}});
 $('onb-skip').onclick=()=>{onbSkip=true;$('onb').hidden=true};
-$('onb-ok').onclick=async()=>{let t=$('onb-m').value.replace(/[^\d.,]/g,'');t=/^\d{1,3}(,\d{3})+(\.\d+)?$/.test(t)?t.replace(/,/g,''):t.replace(/,/g,'.');const v=parseFloat(t);if(!(v>0)){$('onb-err').textContent='Escribe tu ingreso mensual, por ejemplo 3500.';$('onb-m').focus();return}
-  const dd=Math.round(+$('onb-d').value||0);if(dd&&(dd<1||dd>28)){$('onb-err').textContent='El día debe estar entre 1 y 28.';return}
-  pres.hogar=Math.round(v*100)/100;pres.dia=dd>1?dd:1;ymTouched=false;$('onb').hidden=true;render();await savePres()};
+$('wz-back').onclick=()=>{if(wzStep===2)wzGo(1)};
+$('onb-ok').onclick=()=>{const v=wzNum($('onb-m').value);if(!v){$('onb-err').textContent='Escribe el monto que quieres gestionar, por ejemplo 3500.';$('onb-m').focus();return}
+  if(!$('onb-f').value){$('onb-err').textContent='Elige la fecha de inicio de tu periodo.';return}
+  if(!wzPer()){$('onb-err').textContent='Elige un día entre el 1 y el 28.';return}
+  $('onb-err').textContent='';wzGo(2)};
+function wzTot(){return CATS_P.filter(c=>c.t==='g'&&wzOn[c.id]).reduce((a,c)=>a+(+wzA[c.id]||0),0)}
+function wzSum(){const ing=wzNum($('onb-m').value),t=Math.round(wzTot()*100)/100,sin=Math.round((ing-t)*100)/100;
+  $('wz-ing').textContent=fmt(ing);$('wz-asg').textContent=fmt(t);$('wz-sin').textContent=fmt(sin);$('wz-sin').parentNode.className='r sa'+(sin<0?' neg':'');
+  $('wz-sinh').textContent=sin>=0?'Puedes asignar hasta '+fmt(sin)+' más.':'Te pasaste por '+fmt(-sin)+'. Baja algún monto.';
+  $('wz-warn').className='wzwarn'+(sin<0?' bad':'');$('wz-warn').innerHTML='<b>Recuerda:</b> el presupuesto total no puede superar tu ingreso registrado de '+fmt(ing)+'.';
+  $('wz-save').disabled=sin<0}
+function wzRows(){const cu=CATS_P.filter(c=>c.t==='g');$('wz-cnt').textContent=cu.filter(c=>wzOn[c.id]).length+' de '+cu.length+' categorías';
+  $('wz-rows').innerHTML=cu.map(c=>`<label class="wzr${wzOn[c.id]?'':' off'}"><input type="checkbox" data-on="${esc(c.id)}"${wzOn[c.id]?' checked':''}>${ico(c)}<span class="nm">${esc(c.n)}</span><span class="mi"><span>S/</span><input inputmode="decimal" placeholder="0.00" data-m="${esc(c.id)}" value="${wzA[c.id]?(+wzA[c.id]).toFixed(2):''}"${wzOn[c.id]?'':' disabled'}></span></label>`).join('');
+  $('wz-addb').hidden=cu.length>=MAXC;wzSum()}
+$('wz-rows').oninput=e=>{const m=e.target.dataset.m;if(m){wzA[m]=wzNum(e.target.value);wzSum()}};
+$('wz-rows').onchange=e=>{const o=e.target.dataset.on;if(o){wzOn[o]=e.target.checked;wzRows()}};
+$('wz-addb').onclick=()=>{$('wz-addf').hidden=!$('wz-addf').hidden;if(!$('wz-addf').hidden)$('wz-addi').focus()};
+$('wz-addok').onclick=async()=>{const n=$('wz-addi').value.trim().slice(0,20),cu=CATS_P.filter(c=>c.t==='g');
+  if(!n){$('wz-err').textContent='Escribe un nombre para la categoría.';return}
+  if(cu.length>=MAXC){$('wz-err').textContent='Llegaste al máximo de '+MAXC+' categorías.';return}
+  if(cu.some(c=>c.n.toLowerCase()===n.toLowerCase())){$('wz-err').textContent='Esa categoría ya existe.';return}
+  const k=CUC.find(x=>!cu.some(c=>c.k===x))||CUC[0],id='cu'+Date.now().toString(36);
+  $('wz-err').textContent='';$('wz-addi').value='';$('wz-addf').hidden=true;wzOn[id]=true;wzA[id]=0;
+  await saveCustom(cu.map(c=>({id:c.id,n:c.n,k:c.k,i:c.i})).concat([{id,n,k,i:'tag'}]));wzRows()};
+$('wz-save').onclick=async()=>{const ing=wzNum($('onb-m').value);if(wzTot()>ing+0.001){wzSum();return}
+  const f=$('onb-f').value,d=+f.slice(8,10);pres.hogar=ing;pres.dia=d>1?d:1;pres.ini=f;
+  CATS_P.filter(c=>c.t==='g').forEach(c=>{pres[c.id]=wzOn[c.id]&&wzA[c.id]?wzA[c.id]:0});
+  ymTouched=false;const P=wzPer(),act=CATS_P.filter(c=>c.t==='g'&&wzOn[c.id]&&wzA[c.id]);
+  $('wz-res').innerHTML=`<div class="r"><span>Periodo</span><b>${P?P.sh:''}</b></div><div class="r"><span>Monto a gestionar</span><b class="num">${fmt(ing)}</b></div><div class="r"><span>Categorías con presupuesto</span><b>${act.length}</b></div><div class="r sa"><span>Sin asignar</span><b class="num">${fmt(ing-wzTot())}</b></div>`;
+  wzGo(3);render();await savePres()};
+$('wz-go').onclick=()=>{$('onb').hidden=true;render()};
 $('hbud').onclick=()=>openOnb();
 $('h-ini').onclick=()=>{cerrarHome();setVista('ini');if(modo==='per'&&!onbSkip&&(presReady||local)&&!(+pres.hogar>0))openOnb()};
 $('h-movs').onclick=()=>{cerrarHome();setVista('mov')};
