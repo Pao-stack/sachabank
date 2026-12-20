@@ -578,6 +578,13 @@ body.vmov .fab{display:none!important}
 .wzsin{background:#e9f6ee;border-radius:14px;padding:12px 14px}.wzsin .r{display:flex;justify-content:space-between;font-size:14px;color:#14532d}.wzsin .r b{color:#1e9457;font-size:16px}.wzsin.neg{background:#fde3e1}.wzsin.neg .r,.wzsin.neg .r b,.wzsin.neg .wzs{color:#8f1d22}.wzsin .wzs{margin:4px 0 0;color:#1e6b40}
 .wzm{position:fixed;inset:0;z-index:30;background:rgba(43,35,53,.45);display:flex;align-items:center;justify-content:center;padding:24px}.wzm[hidden]{display:none}.wzmc{background:#fff;border-radius:24px;padding:26px 22px 22px;width:100%;max-width:360px;box-sizing:border-box}.wzmc .save{width:100%;margin-top:14px}
 .dfx{position:relative;display:block}.dfx input[type=date]{color:transparent!important;-webkit-text-fill-color:transparent!important}.dfx .dfv{position:absolute;left:16px;top:50%;transform:translateY(-50%);pointer-events:none;font-size:16px;color:var(--ink)}.dfx .dfv.ph{color:#a9a3b0}.dfx input[type=date]::-webkit-datetime-edit{opacity:0}.wzper[hidden]{display:none!important}
+.onb .skip[hidden]{display:none!important}.wzi input::placeholder{font-weight:400;color:#a9a3b0}
+.wzbx.one{grid-template-columns:1fr}.wzbx.one .bx{flex-direction:row;align-items:center;gap:12px}.wzbx.one .bx>div{display:flex;flex-direction:column;gap:2px}
+.wzwarn{margin-top:0!important}.wzsin{margin-top:16px}
+.wzh2{font-size:12px;font-weight:300;color:var(--soft);margin-top:6px}.wzh2.bad{color:#c0392b;font-weight:400}
+.wzi.bad{border-color:#e5484d!important;box-shadow:0 0 0 1px #e5484d}
+.wzr .nm{display:flex;align-items:center;gap:6px}.wzr .nm .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wzr .pen{flex:none;border:0;background:none;padding:4px;margin:-4px 0;cursor:pointer;color:var(--soft);display:grid;place-items:center}.wzr .pen svg{width:15px;height:15px}
 .wzok{width:72px;height:72px;border-radius:50%;background:#e9f6ee;color:#1e9457;display:grid;place-items:center;font-size:36px;margin:10px auto 14px}
 
 .onb .ot{background:linear-gradient(160deg,var(--coral),var(--coral2));color:#fff;padding:max(22px,env(safe-area-inset-top,0px)) 22px 26px;border-radius:0 0 28px 28px}
@@ -608,26 +615,26 @@ body.vmov .fab{display:none!important}
       <h2 class="wzh">Configura tu periodo</h2>
       <p class="lead">Indica el monto total que quieres gestionar y la fecha de inicio de tu periodo. Con esto podremos ayudarte a organizar y controlar tus gastos.</p>
       <div class="wzc"><div class="wzl">Monto a gestionar</div><div class="wzs">Es el dinero total que administrarás en este periodo.</div>
-        <div class="wzi"><span>S/</span><input id="onb-m" inputmode="decimal" placeholder="0.00" aria-label="Monto a gestionar"><em id="onb-ck" hidden>✓</em></div></div>
+        <div class="wzi"><span>S/</span><input id="onb-m" inputmode="decimal" placeholder="Ej. 350.00" aria-label="Monto a gestionar"><em id="onb-ck" hidden>✓</em></div><div class="wzh2" id="onb-mh">El monto mínimo es S/ 100</div></div>
       <div class="wzc"><div class="wzl">Fecha de inicio</div><div class="wzs">Desde cuándo quieres que comience tu periodo.</div>
         <div class="dwrap"><input class="txt" id="onb-f" type="date"></div></div>
       <div class="wzper" id="onb-per" hidden></div>
       <div class="baj binfo wznote"><span class="ii">i</span><span>Puedes modificar este periodo más adelante si lo necesitas.</span></div>
       <div class="err" id="onb-err"></div>
       <button type="button" class="save" id="onb-ok">Continuar →</button>
-      <button type="button" class="skip" id="onb-skip">Lo haré después</button>
+      <button type="button" class="skip" id="onb-skip" hidden>Cancelar</button>
     </div>
     <div class="wzp" id="wz2" hidden>
       <h2 class="wzh">Define tu presupuesto</h2>
       <p class="lead">Distribuye tu ingreso mensual por categorías y controla tus gastos.</p>
-      <div class="wzbx"><div class="bx"><span class="ico" data-ic="cash"></span><small>Ingreso registrado</small><b class="num" id="wz-ing"></b></div><div class="bx"><span class="ico" data-ic="card"></span><small>Presupuesto asignado</small><b class="num" id="wz-asg"></b></div></div>
-      <div class="wzsin"><div class="r sa"><span>Sin asignar</span><b class="num" id="wz-sin"></b></div><div class="wzs" id="wz-sinh"></div></div>
+      <div class="wzbx one"><div class="bx"><span class="ico" data-ic="cash"></span><div><small>Ingreso para gestionar</small><b class="num" id="wz-ing"></b></div></div></div>
+      <div class="wzwarn" id="wz-warn"></div>
       <div class="wzct"><span>Tus categorías</span><span class="wzcn" id="wz-cnt"></span></div>
       <div id="wz-rows"></div>
       <div id="wz-add" class="wzadd"><button type="button" class="ghost" id="wz-addb">+ Agregar categoría</button>
         <div id="wz-addf" class="wzaf" hidden><input class="txt" id="wz-addi" maxlength="20" placeholder="Ej. Mascota, Colegio, Salud"><button type="button" class="ghost" id="wz-addok" style="height:48px;flex:none">Crear</button></div></div>
-      <div class="wzwarn" id="wz-warn"></div>
       <div class="err" id="wz-err"></div>
+      <div class="wzsin"><div class="r sa"><span>Sin asignar</span><b class="num" id="wz-sin"></b></div><div class="wzs" id="wz-sinh"></div></div>
       <button type="button" class="save" id="wz-save">Guardar presupuesto</button>
     </div>
   </div>
@@ -740,7 +747,7 @@ function applyMode(){
   CATS=modo==='per'?CATS_P:CATS_E;G=CATS.filter(c=>c.t==='g');movs=modo==='per'?movsP:movsE;
   document.body.classList.toggle('emp',modo==='emp');
   $('big-l').textContent=modo==='per'?'Gasto total del mes':'Este mes invertiste';
-  $('t1-l').textContent=modo==='per'?'Ingreso':'Vendiste';
+  $('t1-l').textContent=modo==='per'?'Ingreso para gestionar':'Vendiste';
   $('t2-l').textContent=modo==='per'?'Egreso':'Ganancia del mes';
   $('t3-l').textContent=modo==='per'?'Saldo restante':'Invertido en total';
   $('cats-t').textContent=modo==='per'?'Mis categorías':'¿En qué invertiste?';
@@ -753,7 +760,7 @@ function render(){
   $('mes').textContent=prLab(ym);
   const mm=monthMovs(),gs=mm.filter(m=>m.t==='g'),is=mm.filter(m=>m.t==='i');
   const tg=gs.reduce((a,m)=>a+m.m,0),ti=is.reduce((a,m)=>a+m.m,0);
-  $('gastado').textContent=fmt(tg);$('ingresos').textContent=fmt(ti);$('saldo').textContent=fmt(modo==='per'?tg:ti-tg);
+  $('gastado').textContent=fmt(tg);$('ingresos').textContent=fmt(modo==='per'&&!(ti>0)&&+pres.hogar>0?+pres.hogar:ti);$('saldo').textContent=fmt(modo==='per'?tg:ti-tg);
   const tp=G.reduce((a,c)=>a+(+pres[c.id]||0),0);
   $('t3-box').className=modo==='per'?'saldo'+(ti-tg<0?' neg':''):'';if(modo==='per')$('queda').textContent=fmt(ti-tg);
   else $('queda').textContent=fmt(movs.filter(m=>m.t==='g').reduce((a,m)=>a+m.m,0));
@@ -1039,11 +1046,11 @@ function wzPer(){const f=$('onb-f').value,el=$('onb-per');if(!f){el.hidden=true;
 function wzGo(n){wzStep=n;[1,2].forEach(i=>$('wz'+i).hidden=n===3?i!==2:i!==n);$('wz3').hidden=n!==3;
   const st=$('wz-steps').children;[0,2].forEach((j,i)=>{st[j].className='st'+(i+1===n?' on':i+1<n||n===3?' ok':'')});st[1].className=n>1?'ok':'';
   $('wz-back').className='wzb'+(n===2?'':' off');$('onb').scrollTop=0;if(n===2)wzRows()}
-function openOnb(){$('onb-err').textContent='';$('wz-err').textContent='';$('onb-m').value=+pres.hogar>0?(+pres.hogar).toFixed(2):'';
+function openOnb(){$('onb-err').textContent='';wzMErr('');$('onb-skip').hidden=!(+pres.hogar>0);$('wz-err').textContent='';$('onb-m').value=+pres.hogar>0?(+pres.hogar).toFixed(2):'';
   $('onb-f').value=pres.ini&&DIA()===+pres.ini.slice(8,10)?pres.ini:'';
   wzA={};wzOn={};CATS_P.filter(c=>c.t==='g').forEach(c=>{wzA[c.id]=+pres[c.id]||0;wzOn[c.id]=true});
   $('onb-ck').hidden=wzNum($('onb-m').value)<100;wzPer();wzGo(1);$('onb').hidden=false;setTimeout(()=>$('onb-m').focus(),60)}
-$('onb-m').oninput=()=>{$('onb-err').textContent='';$('onb-ck').hidden=wzNum($('onb-m').value)<100};
+$('onb-m').oninput=()=>{$('onb-err').textContent='';wzMErr('');$('onb-ck').hidden=wzNum($('onb-m').value)<100};
 $('onb-f').onchange=$('onb-f').oninput=()=>wzPer();
 $('onb-m').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('onb-ok').click()}};
 (function(){const D=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value');
@@ -1055,22 +1062,28 @@ $('onb-m').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('onb-ok').clic
 function pfDiaH(){const v=$('pf-diaf').value;$('pf-dia').value=v?+v.slice(8,10):'';$('pf-diah').textContent=v?'Vence el día '+(+v.slice(8,10))+' de cada mes.':'Elige una fecha y se repetirá ese día cada mes.'}
 $('pf-diaf').onchange=$('pf-diaf').oninput=pfDiaH;
 document.addEventListener('click',e=>{const i=e.target.closest('input[type=date]');if(i&&i.showPicker&&matchMedia('(pointer:fine)').matches){try{i.showPicker()}catch(x){}}});
-$('onb-skip').onclick=()=>{onbSkip=true;$('onb').hidden=true};
+$('onb-skip').onclick=()=>{$('onb').hidden=true};
 $('wz-back').onclick=()=>{if(wzStep===2)wzGo(1)};
-$('onb-ok').onclick=()=>{const v=wzNum($('onb-m').value);if(!v){$('onb-err').textContent='Escribe el monto que quieres gestionar, por ejemplo 3500.';$('onb-m').focus();return}
-  if(v<100){$('onb-err').textContent='El monto mínimo es S/ 100.';$('onb-m').focus();return}
+function wzMErr(t){$('onb-mh').textContent=t||'El monto mínimo es S/ 100';$('onb-mh').classList.toggle('bad',!!t);$('onb-m').parentNode.classList.toggle('bad',!!t)}
+$('onb-ok').onclick=()=>{const v=wzNum($('onb-m').value);if(!v){wzMErr('Escribe el monto que quieres gestionar.');$('onb-m').focus();return}
+  if(v<100){wzMErr('El monto mínimo es S/ 100.');$('onb-m').focus();return}
   if(!$('onb-f').value){$('onb-err').textContent='Elige la fecha de inicio de tu periodo.';return}
   if(!wzPer()){$('onb-err').textContent='Elige un día entre el 1 y el 28.';return}
   $('onb-err').textContent='';wzGo(2)};
 function wzTot(){return CATS_P.filter(c=>c.t==='g'&&wzOn[c.id]).reduce((a,c)=>a+(+wzA[c.id]||0),0)}
 function wzSum(){const ing=wzNum($('onb-m').value),t=Math.round(wzTot()*100)/100,sin=Math.round((ing-t)*100)/100;
-  $('wz-ing').textContent=fmt(ing);$('wz-asg').textContent=fmt(t);$('wz-sin').textContent=fmt(sin);$('wz-sin').closest('.wzsin').className='wzsin'+(sin<0?' neg':'');
+  $('wz-ing').textContent=fmt(ing);$('wz-sin').textContent=fmt(sin);$('wz-sin').closest('.wzsin').className='wzsin'+(sin<0?' neg':'');
   $('wz-sinh').textContent=sin>=0?'Puedes asignar hasta '+fmt(sin)+' más.':'Te pasaste por '+fmt(-sin)+'. Baja algún monto.';
-  $('wz-warn').className='wzwarn'+(sin<0?' bad':'');$('wz-warn').innerHTML='<b>Recuerda:</b> el presupuesto total no puede superar tu ingreso registrado de '+fmt(ing)+'.';
+  $('wz-warn').className='wzwarn'+(sin<0?' bad':'');$('wz-warn').innerHTML='<b>Recuerda:</b> el presupuesto total no puede superar tu ingreso para gestionar de '+fmt(ing)+'.';
   $('wz-save').disabled=sin<0}
 function wzRows(){const cu=CATS_P.filter(c=>c.t==='g');$('wz-cnt').textContent=cu.filter(c=>wzOn[c.id]).length+' de '+cu.length+' categorías';
-  $('wz-rows').innerHTML=cu.map(c=>`<label class="wzr${wzOn[c.id]?'':' off'}"><input type="checkbox" data-on="${esc(c.id)}"${wzOn[c.id]?' checked':''}>${ico(c)}<span class="nm">${esc(c.n)}</span><span class="mi"><span>S/</span><input inputmode="decimal" placeholder="0.00" data-m="${esc(c.id)}" value="${wzA[c.id]?(+wzA[c.id]).toFixed(2):''}"${wzOn[c.id]?'':' disabled'}></span></label>`).join('');
+  $('wz-rows').innerHTML=cu.map(c=>`<label class="wzr${wzOn[c.id]?'':' off'}"><input type="checkbox" data-on="${esc(c.id)}"${wzOn[c.id]?' checked':''}>${ico(c)}<span class="nm"><span class="t">${esc(c.n)}</span><button type="button" class="pen" data-ren="${esc(c.id)}" aria-label="Cambiar nombre"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button></span><span class="mi"><span>S/</span><input inputmode="decimal" placeholder="0.00" data-m="${esc(c.id)}" value="${wzA[c.id]?(+wzA[c.id]).toFixed(2):''}"${wzOn[c.id]?'':' disabled'}></span></label>`).join('');
   $('wz-addb').hidden=cu.length>=MAXC;wzSum()}
+$('wz-rows').onclick=async e=>{const b=e.target.closest('[data-ren]');if(!b)return;e.preventDefault();e.stopPropagation();
+  const L=CATS_P.filter(c=>c.t==='g').map(c=>({id:c.id,n:c.n,k:c.k,i:c.i})),c=L.find(x=>x.id===b.dataset.ren);
+  const n=(prompt('Nuevo nombre para la categoría',c.n)||'').trim().slice(0,20);if(!n||n===c.n)return;
+  if(L.some(x=>x.id!==c.id&&x.n.toLowerCase()===n.toLowerCase())){$('wz-err').textContent='Esa categoría ya existe.';return}
+  $('wz-err').textContent='';c.n=n;await saveCustom(L);wzRows()};
 $('wz-rows').oninput=e=>{const m=e.target.dataset.m;if(m){wzA[m]=wzNum(e.target.value);wzSum()}};
 $('wz-rows').onchange=e=>{const o=e.target.dataset.on;if(o){wzOn[o]=e.target.checked;wzRows()}};
 $('wz-addb').onclick=()=>{$('wz-addf').hidden=!$('wz-addf').hidden;if(!$('wz-addf').hidden)$('wz-addi').focus()};
