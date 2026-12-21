@@ -119,7 +119,7 @@ body:not(.emp) .trio{grid-template-columns:1fr 1fr!important}
 </style>
 <header class="top"><div class="wrap">
   <button type="button" class="back" id="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4"/><path d="M10 6l-6 6 6 6"/></svg>Atrás</button>
-  <div class="hhi"><span id="hi-t"></span><button type="button" class="hiu" id="hi-u" aria-label="Menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div><div class="mnav"><button id="prev" aria-label="Mes anterior">‹</button><h1 id="mes">Mes</h1><button id="next" aria-label="Mes siguiente">›</button></div>
+  <div class="hhi"><span id="hi-t"></span><button type="button" class="hiu" id="hi-u" aria-label="Mi cuenta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div><div class="mnav"><button id="prev" aria-label="Mes anterior">‹</button><h1 id="mes">Mes</h1><button id="next" aria-label="Mes siguiente">›</button></div>
   <div class="big"><small id="big-l">Este mes gastaste</small><b class="num" id="gastado">S/ 0.00</b></div>
   <div class="trio">
     <div class="t1b"><button type="button" class="t1pen" id="t1-pen" aria-label="Editar ingreso y periodo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button><span id="t1-l">Te entró</span><strong class="num" id="ingresos">S/ 0.00</strong></div>
@@ -673,6 +673,8 @@ button:active,.hb:active{transform:scale(.96);opacity:.85}
 .pinin{text-align:left!important;padding-left:16px!important}
 #amis,#wzx{z-index:72}#amis .save,#wzx .save{width:100%;margin-top:16px}
 .pwr{position:relative;display:block}.pwr .txt{padding-right:52px!important}.pweye{position:absolute;right:6px;top:50%;transform:translateY(-50%)!important}
+.wzbx.one .bx{position:relative}.wzipen{position:absolute;top:12px;right:12px;margin:0}
+.mio.mout{color:#A94F4F;border-bottom:0}
 .wzok{width:72px;height:72px;border-radius:50%;background:#E6EFEA;color:#5E8F7A;display:grid;place-items:center;font-size:36px;margin:10px auto 14px}
 
 .onb .ot{background:linear-gradient(160deg,var(--coral),var(--coral2));color:#fff;padding:max(22px,env(safe-area-inset-top,0px)) 22px 26px;border-radius:0 0 28px 28px}
@@ -714,7 +716,7 @@ button:active,.hb:active{transform:scale(.96);opacity:.85}
     <div class="wzp" id="wz2" hidden>
       <h2 class="wzh">Define tu presupuesto</h2>
       <p class="lead">Distribuye tu ingreso mensual por categorías y controla tus gastos.</p>
-      <div class="wzbx one"><div class="bx"><span class="ico" data-ic="cash"></span><div><small>Ingreso para gestionar</small><b class="num" id="wz-ing"></b></div><div class="wzprog"><span class="pbt"><i id="wz-bar"></i></span><div class="wzpr"><span id="wz-rest"></span><span id="wz-asgl"></span></div></div></div></div>
+      <div class="wzbx one"><div class="bx"><span class="ico" data-ic="cash"></span><div><small>Ingreso para gestionar</small><b class="num" id="wz-ing"></b></div><button type="button" class="prpen wzipen" id="wz-ipen" aria-label="Editar ingreso para gestionar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button><div class="wzprog"><span class="pbt"><i id="wz-bar"></i></span><div class="wzpr"><span id="wz-rest"></span><span id="wz-asgl"></span></div></div></div></div>
       <div class="wzwarn" id="wz-warn" hidden></div>
       <div class="wzct"><span>Tus categorías</span><span class="wzcn" id="wz-cnt"></span></div>
       <div id="wz-rows"></div>
@@ -760,7 +762,7 @@ button:active,.hb:active{transform:scale(.96);opacity:.85}
   <div style="text-align:center"><button type="button" class="lgf" id="rc-forget">No recuerdo ninguna clave anterior</button></div></div>
   <div id="rc-noq" hidden><p class="lgs">Aún no has cambiado tu clave. Por eso, no podemos verificar que eres tú. Como tus datos solo están guardados en este celular, tendrás que borrar todo y empezar de nuevo.</p><button type="button" class="lgb" id="rc-del" style="background:#D57A7A">Borrar todo y empezar de cero</button></div>
 </div></div>
-<button type="button" id="h-cpin" hidden></button><div class="wzm" id="mi" hidden><div class="wzmc"><button type="button" class="pncx" id="mi-x" aria-label="Cerrar" style="top:14px;right:14px">✕</button><h2 class="wzh" style="font-size:19px">Actualizar datos</h2><button type="button" class="mio" id="mi-n">Cambiar mi nombre <span>›</span></button><button type="button" class="mio" id="mi-p">Cambiar mi clave <span>›</span></button></div></div>
+<button type="button" id="h-cpin" hidden></button><div class="wzm" id="mi" hidden><div class="wzmc"><button type="button" class="pncx" id="mi-x" aria-label="Cerrar" style="top:14px;right:14px">✕</button><h2 class="wzh" style="font-size:19px">Mi cuenta</h2><button type="button" class="mio" id="mi-n">Cambiar mi nombre <span>›</span></button><button type="button" class="mio" id="mi-p">Cambiar mi clave <span>›</span></button><button type="button" class="mio mout" id="mi-out">Cerrar sesión <span>›</span></button></div></div>
 <div class="wzm" id="amis" hidden><div class="wzmc" style="text-align:center"><div class="wzok" style="background:#F8E6E6;color:#A94F4F">!</div><h2 class="wzh" style="font-size:19px;text-align:center">Tus claves no coinciden</h2><p class="lead" style="color:var(--soft);font-size:14px;margin:0;text-align:center">Parece que no recuerdas bien la clave que creaste. Vuelve a crearla para que coincidan.</p><button type="button" class="save" id="amis-ok">Crear mi clave otra vez</button></div></div>
 <div class="wzm" id="wzx" hidden><div class="wzmc" style="text-align:center;position:relative"><button type="button" class="pncx" id="wzx-x" aria-label="Cerrar" style="top:14px;right:14px">✕</button><div class="wzok" style="background:#F8E6E6;color:#A94F4F">!</div><h2 class="wzh" style="font-size:19px;text-align:center">Tus categorías superan tu ingreso</h2><p class="lead" style="color:var(--soft);font-size:14px;margin:0;text-align:center" id="wzx-p"></p><button type="button" class="save" id="wzx-ok">Quiero editar</button></div></div>
 <div class="wzm" id="cfm" hidden><div class="wzmc"><h2 class="wzh" style="font-size:19px" id="cfm-t"></h2><p class="lead" style="color:var(--soft);font-size:14px;margin:0" id="cfm-p"></p><button type="button" class="save" id="cfm-ok" style="background:#D57A7A">Sí, borrar todo</button><button type="button" class="skip" id="cfm-x">Cancelar</button></div></div>
@@ -1175,11 +1177,12 @@ function wzPer(){const f=$('onb-f').value,el=$('onb-per');if(!f){el.hidden=true;
   el.hidden=false;el.innerHTML=`<span><b>Tu periodo</b>${lab}</span><span class="d">${n} días</span>`;return {d,lab,n,sh}}
 let wzGuard=0;
 function wzGo(n){const pv=wzStep;wzStep=n;if(pv!==n&&!$('onb').hidden)wzGuard=Date.now()+450;if(n!==3&&pv!==n&&!$('onb').hidden)sbAnim($('wz'+n),n>pv?'sbInR2':'sbInL');[1,2].forEach(i=>$('wz'+i).hidden=n===3?i!==2:i!==n);$('wz3').hidden=n!==3;
-  const st=$('wz-steps').children;[0,2].forEach((j,i)=>{st[j].className='st'+(i+1===n?' on':i+1<n||n===3?' ok':'')});st[1].className=n>1?'ok':'';
+  const st=$('wz-steps').children;[0,2].forEach((j,i)=>{const ok=!(i+1===n)&&(i+1<n||n===3);st[j].className='st'+(i+1===n?' on':ok?' ok':'');st[j].querySelector('b').textContent=ok?'✓':String(i+1)});st[1].className=n>1?'ok':'';
   $('wz-back').className='wzb'+(n===2?'':' off');$('onb').scrollTop=0;if(n===2)wzRows()}
 let wzEd=false;
 let wzEd2=false;
 $('onb').addEventListener('click',e=>{if(Date.now()<wzGuard&&e.target.closest('.save,#onb-ok,#wz-save')){e.preventDefault();e.stopImmediatePropagation()}},true);
+$('wz-ipen').onclick=()=>$('wzx-ok').onclick();
 $('wzx-x').onclick=()=>{$('wzx').hidden=true};
 $('wzx-ok').onclick=()=>{$('wzx').hidden=true;$('onb-ok').textContent='Continuar →';$('onb-skip').hidden=true;wzMErr('');wzOk();wzGo(1);setTimeout(()=>{$('onb-m').focus();$('onb-m').select()},350)};
 function openPresEd(){wzEd2=true;wzEd=false;$('onb').classList.add('ed');$('wz-err').textContent='';$('onb-m').value=(+pres.hogar||0).toFixed(2);$('onb-f').value=pres.ini||'';
@@ -1330,6 +1333,7 @@ $('rc-ok').onclick=()=>{if(!olds().includes(pinH($('rc-a').value))){$('rc-err').
 $('rc-forget').onclick=()=>askBorrar('¿No recuerdas ninguna clave anterior?');$('rc-del').onclick=()=>askBorrar('¿Borrar todo y empezar de cero?');
 $('hi-u').onclick=()=>{$('mi').hidden=false};$('mi-x').onclick=()=>{$('mi').hidden=true};
 $('mi-n').onclick=async()=>{$('mi').hidden=true;const n=await askName(apodo,'Cambiar mi nombre','Escribe cómo quieres que te saludemos.');if(n){apodo=n.slice(0,20);try{localStorage.setItem('gastos-apodo',apodo)}catch(e){}setHola()}};
+$('mi-out').onclick=()=>{$('mi').hidden=true;lastAct=0;try{localStorage.setItem('sb-last','0')}catch(e){}lockNow()};
 $('mi-p').onclick=()=>{$('mi').hidden=true;$('h-cpin').click()};
 let accMis=0;
 $('amis-ok').onclick=()=>{accMis=0;$('amis').hidden=true;$('acc-p').value='';$('acc-p2').value='';$('acc-err').textContent='';accOk();setTimeout(()=>$('acc-p').focus(),60)};
