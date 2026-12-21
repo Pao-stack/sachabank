@@ -15,7 +15,7 @@
 <meta name="claude:search" content="App para el celular que lleva el control de gastos e ingresos personales del hogar en soles. Se anota cada movimiento con un botón grande y se ve el total del mes, una barra de colores por categoría, el gasto día a día con colores, cuánto se pagó con cada medio, avisos de los próximos pagos y el presupuesto. Parecida a una libreta de cuentas o un presupuesto familiar mensual.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script>try{if(/[?&]nuevo/.test(location.search)&&!sessionStorage.getItem('sb-nuevo')){sessionStorage.setItem('sb-nuevo','1');['gastos-apodo','gastos-cats','gastos-ultimo-pago','sb-pin','sb-last','sb-q','sb-a','sb-fails','sb-old'].forEach(k=>localStorage.removeItem(k));localStorage.setItem('gastos-hogar-local',JSON.stringify({movs:[],movsE:[],pres:{},pagos:[]}))}}catch(e){}</script>
+<script>try{const sa=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;if(/[?&]nuevo/.test(location.search)&&!sa&&!sessionStorage.getItem('sb-nuevo')){sessionStorage.setItem('sb-nuevo','1');['gastos-apodo','gastos-cats','gastos-ultimo-pago','sb-pin','sb-last','sb-q','sb-a','sb-fails','sb-old'].forEach(k=>localStorage.removeItem(k));localStorage.setItem('gastos-hogar-local',JSON.stringify({movs:[],movsE:[],pres:{},pagos:[]}))}if(/[?&]nuevo/.test(location.search))history.replaceState(null,'',location.pathname)}catch(e){}</script>
 <style>
 *{font-family:'Plus Jakarta Sans',system-ui,sans-serif!important}
 h1,h2,h3,.num,.mh,.anst,.hbrand,.onb .ob,.rc .rh b,.vdm,.antop b,.ring strong,.big,#gastado,#saldo,#ingresos,#queda,.fab,.save,.qadd{font-family:'Plus Jakarta Sans',system-ui,sans-serif!important}
@@ -994,7 +994,7 @@ function pagoStates(){
   const T=dOf(today()),cy=ymOf(T),ny=ymOf(new Date(T.getFullYear(),T.getMonth()+1,1)),out=[];
   pagos.forEach(p=>{let due=null,paid=false,cls='',st='',rm=null,when='';
     if(p.fq==='u'){if(movsP.some(x=>x.r===p.id))return;if(p.fecha)due=dOf(p.fecha);rm='u'}
-    else if(p.dia){paid=movsP.some(x=>x.r===p.id&&x.rm===cy);due=dueIn(paid?ny:cy,p.dia);rm=paid?ny:cy}
+    else if(p.dia){if(p.desde&&cy<p.desde){paid=false;due=dueIn(p.desde,p.dia);rm=p.desde}else{paid=movsP.some(x=>x.r===p.id&&x.rm===cy);due=dueIn(paid?ny:cy,p.dia);rm=paid?ny:cy}}
     if(!due){out.push({p,due:null,cls:'nodate',g:'pend',lab:'Pendiente',st:'Falta poner el día de pago',rm:p.fq==='u'?'u':ymOf(T),ord:3});return}
     const dd=Math.round((due-T)/864e5);
     when=dd===0?'hoy':dd===1?'mañana':dd>0?'el '+due.getDate()+' de '+MC3[due.getMonth()]:'';
@@ -1033,7 +1033,7 @@ function openPago(p){pEdit=p||null;pDel=false;$('pf-err').textContent='';$('pf-t
   pfCats();$('pfnc').hidden=true;
   $('pf-p').innerHTML='<option value="">Sin indicar</option>'+PAYS.map(x=>`<option value="${x.id}">${esc(x.n)}</option>`).join('');
   $('pf-n').value=p?p.n:'';$('pf-c').value=p&&CB[p.c]&&CB[p.c].t==='g'?p.c:CATS_P.filter(c=>c.t==='g')[0].id;pfC=$('pf-c').value;$('pf-m').value=p&&p.m?(+p.m).toFixed(2):'';
-  $('pf-dia').value=p&&p.dia?p.dia:'';{const t=today(),d=p&&p.dia?Math.min(+p.dia,new Date(+t.slice(0,4),+t.slice(5,7),0).getDate()):0;$('pf-diaf').value=d?t.slice(0,8)+pad(d):'';pfDiaH()}$('pf-fecha').value=p&&p.fecha?p.fecha:'';$('pf-p').value=p&&p.p?p.p:'';
+  $('pf-dia').value=p&&p.dia?p.dia:'';{const t=today(),d=p&&p.dia?Math.min(+p.dia,new Date(+t.slice(0,4),+t.slice(5,7),0).getDate()):0;$('pf-diaf').value=d?((p&&p.desde&&p.desde>t.slice(0,7))?p.desde+'-':t.slice(0,8))+pad(d):'';pfDiaH()}$('pf-fecha').value=p&&p.fecha?p.fecha:'';$('pf-p').value=p&&p.p?p.p:'';
   setFq(p&&p.fq==='u'?'u':'m');$('pf-del').hidden=!p;$('pf-del').textContent='Eliminar';$('scrim2').classList.add('open')}
 function setFq(f){pFq=f;$('pf-fm').classList.toggle('on',f==='m');$('pf-fu').classList.toggle('on',f==='u');$('pf-wm').hidden=f!=='m';$('pf-wu').hidden=f!=='u'}
 function renderResE(mo,gs,tg,ti,by){
@@ -1244,7 +1244,7 @@ function askName(v,tt,st){return new Promise(res=>{const m=$('ren'),i=$('ren-in'
   const anchor=id==='lg-p'?$('lg-box'):(i.closest('.pwr')||i);anchor.after(h);
   const up=()=>{const n=i.value.length;h.hidden=!n;h.classList.toggle('ok',n>=4);h.textContent=n>=4?'✓ De 4 a 7 caracteres':'Debe tener de 4 a 7 caracteres (letras o números).'};
   i.addEventListener('input',up);const D=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value');Object.defineProperty(i,'value',{get(){return D.get.call(i)},set(x){D.set.call(i,x);up()},configurable:true})});
-function pfDiaH(){const v=$('pf-diaf').value;$('pf-dia').value=v?+v.slice(8,10):'';$('pf-diah').textContent=v?'Vence el día '+(+v.slice(8,10))+' de cada mes.':'Elige una fecha y se repetirá ese día cada mes.'}
+function pfDiaH(){const v=$('pf-diaf').value;$('pf-dia').value=v?+v.slice(8,10):'';const fut=v&&v.slice(0,7)>today().slice(0,7);$('pf-diah').textContent=v?'Vence el día '+(+v.slice(8,10))+' de cada mes'+(fut?', desde '+MESES[+v.slice(5,7)-1]+' de '+v.slice(0,4)+'.':'.'):'Elige una fecha y se repetirá ese día cada mes.'}
 $('pf-diaf').onchange=$('pf-diaf').oninput=pfDiaH;
 document.addEventListener('click',e=>{const i=e.target.closest('input[type=date]');if(i&&i.showPicker&&matchMedia('(pointer:fine)').matches){try{i.showPicker()}catch(x){}}});
 $('onb-skip').onclick=()=>sbClose($('onb'));
@@ -1449,7 +1449,7 @@ $('pform').onsubmit=async e=>{e.preventDefault();
   const n=$('pf-n').value.trim().slice(0,60);if(!n){$('pf-err').textContent='Escribe qué pago es.';return}
   const mv=parseFloat($('pf-m').value.replace(/[^\d.,]/g,'').replace(',','.'));
   const doc={n,c:$('pf-c').value,m:mv>0?Math.round(mv*100)/100:null,fq:pFq,p:$('pf-p').value||null,s:pEdit?.s||Date.now()};
-  if(pFq==='m'){const d=parseInt($('pf-dia').value,10);if(!(d>=1&&d<=31)){$('pf-err').textContent='Pon un día entre 1 y 31.';return}doc.dia=d;doc.fecha=null}
+  if(pFq==='m'){const d=parseInt($('pf-dia').value,10);if(!(d>=1&&d<=31)){$('pf-err').textContent='Pon un día entre 1 y 31.';return}doc.dia=d;doc.fecha=null;{const fv=$('pf-diaf').value,cm=today().slice(0,7);doc.desde=fv&&fv.slice(0,7)>cm?fv.slice(0,7):null}}
   else{const f=$('pf-fecha').value;if(!/^\d{4}-\d{2}-\d{2}$/.test(f)){$('pf-err').textContent='Elige la fecha.';return}doc.fecha=f;doc.dia=null}
   const id=pEdit?pEdit.id:'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
   try{if(db)await PC.doc(id).set(doc);pagos=pagos.filter(x=>x.id!==id).concat([{id,...doc}]);if(local)saveLocal();$('scrim2').classList.remove('open');render()}catch(err){$('pf-err').textContent='No se pudo guardar. Revisa tu conexión.'}};
