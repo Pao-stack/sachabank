@@ -1303,7 +1303,7 @@ function wzTot(){return CATS_P.filter(c=>c.t==='g'&&wzOn[c.id]).reduce((a,c)=>a+
 function wzSum(){const ing=wzNum($('onb-m').value),t=Math.round(wzTot()*100)/100,sin=Math.round((ing-t)*100)/100;
   $('wz-ing').textContent=fmt(ing);$('wz-sin').textContent=fmt(sin);$('wz-sin').closest('.wzsin').className='wzsin'+(sin<0?' neg':'');
   const pc=ing>0?t/ing*100:0;$('wz-bar').style.width=Math.min(100,pc)+'%';$('wz-bar').className=sin<0?'pk-over':'pk-ok';
-  $('wz-rest').className=sin<0?'pk-over':'pk-ok';$('wz-rest').textContent=sin>0?'Te faltan '+fmt(sin)+' por asignar':sin===0?'¡Cubriste todo tu ingreso!':'Te pasaste por '+fmt(-sin);
+  $('wz-rest').className=sin<0?'pk-over':'pk-ok';$('wz-rest').textContent=sin>0?'Te faltan '+fmt(sin)+' por asignar':sin===0?'¡Cubriste todo tu ingreso!':'Tus categorías superan tu ingreso por '+fmt(-sin);
   $('wz-asgl').textContent='Asignado '+fmt(t);
   $('wz-sinh').textContent=sin>=0?'Puedes asignar hasta '+fmt(sin)+' más.':'Te pasaste por '+fmt(-sin)+'. Baja algún monto.';
   $('wz-warn').className='wzwarn'+(sin<0?' bad':'');$('wz-warn').innerHTML='<b>Recuerda:</b> el presupuesto total no puede superar tu ingreso para gestionar de '+fmt(ing)+'.';
@@ -1350,8 +1350,7 @@ $('wz-addok').onclick=async()=>{const n=$('wz-addi').value.trim().slice(0,20),cu
   const k=CUC.find(x=>!cu.some(c=>c.k===x))||CUC[0],id='cu'+Date.now().toString(36);
   $('wz-err').textContent='';$('wz-addi').value='';$('wz-addf').hidden=true;wzOn[id]=true;wzA[id]=0;
   await saveCustom(cu.map(c=>({id:c.id,n:c.n,k:c.k,i:c.i})).concat([{id,n,k,i:'tag'}]));wzRows()};
-$('wz-save').onclick=async()=>{const ing=wzNum($('onb-m').value);  if(wzTot()>ing+0.001){$('wzx-p').textContent='Tus categorías suman '+fmt(wzTot())+' y tu ingreso para gestionar es '+fmt(ing)+'. Para que tus categorías sean coherentes con tu ingreso, edita tu monto inicial.';$('wzx').hidden=false;return}
-  if(wzEd2){CATS_P.filter(c=>c.t==='g').forEach(c=>{pres[c.id]=wzA[c.id]||0});pres.hogar=ing;{const f=$('onb-f').value;if(f){const d=+f.slice(8,10);pres.dia=d>1?d:1;pres.ini=f;cicSet(f,false)}}ymTouched=false;wzEd2=false;$('onb').hidden=true;render();await savePres();return}
+$('wz-save').onclick=async()=>{const ing=wzNum($('onb-m').value);  if(wzEd2){CATS_P.filter(c=>c.t==='g').forEach(c=>{pres[c.id]=wzA[c.id]||0});pres.hogar=ing;{const f=$('onb-f').value;if(f){const d=+f.slice(8,10);pres.dia=d>1?d:1;pres.ini=f;cicSet(f,false)}}ymTouched=false;wzEd2=false;$('onb').hidden=true;render();await savePres();return}
   const f=$('onb-f').value,d=+f.slice(8,10);pres.hogar=ing;pres.dia=d>1?d:1;pres.ini=f;cicSet(f,wzNew);
   CATS_P.filter(c=>c.t==='g').forEach(c=>{pres[c.id]=wzOn[c.id]&&wzA[c.id]?wzA[c.id]:0});
   ymTouched=false;const P=wzPer(),act=CATS_P.filter(c=>c.t==='g'&&wzOn[c.id]&&wzA[c.id]);
