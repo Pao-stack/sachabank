@@ -1033,7 +1033,7 @@ function pagoStates(){
   const T=dOf(today()),cy=ymOf(T),ny=ymOf(new Date(T.getFullYear(),T.getMonth()+1,1)),out=[];
   pagos.forEach(p=>{let due=null,paid=false,cls='',st='',rm=null,when='';
     if(p.fq==='u'){if(movsP.some(x=>x.r===p.id))return;if(p.fecha)due=dOf(p.fecha);rm='u'}
-    else if(p.dia){if(p.desde&&cy<p.desde){paid=false;due=dueIn(p.desde,p.dia);rm=p.desde}else{paid=movsP.some(x=>x.r===p.id&&x.rm===cy);due=dueIn(paid?ny:cy,p.dia);rm=paid?ny:cy}}
+    else if(p.dia){const st0=(p.desde&&cy<p.desde)?p.desde:cy;let k=st0,n=0;while(n<36&&movsP.some(x=>x.r===p.id&&x.rm===k)){k=ymOf(new Date(+k.slice(0,4),+k.slice(5,7),1));n++}paid=n>0;due=dueIn(k,p.dia);rm=k}
     if(!due){out.push({p,due:null,cls:'nodate',g:'pend',lab:'Pendiente',st:'Falta poner el día de pago',rm:p.fq==='u'?'u':ymOf(T),ord:3});return}
     const dd=Math.round((due-T)/864e5);
     when=dd===0?'hoy':dd===1?'mañana':dd>0?'el '+due.getDate()+' de '+MC3[due.getMonth()]:'';
@@ -1317,9 +1317,9 @@ $('wz-rows').addEventListener('click',e=>{const b=e.target.closest('[data-del]')
   const c=cu.find(x=>x.id===b.dataset.del),n=movsP.filter(m=>m.t==='g'&&m.c===c.id).length+pagos.filter(p=>p.c===c.id).length;delId=c.id;
   $('delc-t').textContent='¿Eliminar "'+c.n+'"?';
   $('delc-p').textContent=n?'Esta categoría tiene '+n+(n===1?' gasto o pago registrado.':' gastos o pagos registrados.')+' Elige a qué categoría pasarlos.':'Esta categoría no tiene gastos registrados.';
-  $('delc-mv').hidden=!n;$('delc-to').innerHTML=cu.filter(x=>x.id!==c.id).map(x=>`<option value="${esc(x.id)}">${esc(x.n)}</option>`).join('');$('delc').hidden=false},true);
+  $('delc-mv').hidden=!n;$('delc-to').innerHTML='<option value="">Elige una categoría</option>'+cu.filter(x=>x.id!==c.id).map(x=>`<option value="${esc(x.id)}">${esc(x.n)}</option>`).join('');$('delc').hidden=false},true);
 $('delc-x').onclick=()=>{$('delc').hidden=true;delId=null};
-$('delc-ok').onclick=async()=>{if(!delId)return;const to=$('delc-to').value,id=delId;delId=null;$('delc').hidden=true;
+$('delc-ok').onclick=async()=>{if(!delId)return;const to=$('delc-to').value,id=delId;if(!$('delc-mv').hidden&&!to){$('delc-p').textContent='Elige a qué categoría pasar sus gastos antes de eliminarla.';return}delId=null;$('delc').hidden=true;
   movsP.forEach(m=>{if(m.t==='g'&&m.c===id)m.c=to});pagos.forEach(p=>{if(p.c===id)p.c=to});
   delete pres[id];delete wzA[id];delete wzOn[id];if(local)saveLocal();
   const L=CATS_P.filter(c=>c.t==='g'&&c.id!==id).map(c=>({id:c.id,n:c.n,k:c.k,i:c.i}));await saveCustom(L);wzRows()};
